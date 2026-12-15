@@ -59,7 +59,7 @@ Il file 100067 ha un indirizzo diverso: `https://assets.mixkit.co/active_storage
 | `aurora.mp4` | 4038 | notte |
 | `lago.mp4` | 1704 | fine della giornata |
 
-### Shitpost della scena Notte (`media/ph/sp01.mp4` … `sp20.mp4`, senza `sp08` e `sp17`)
+### Shitpost della scena Notte (`media/ph/sp01.mp4` … `sp20.mp4`, senza `sp17`)
 
 Video presi da TikTok (arabic shitpost, piccione 67, 12345678, letter pfp theory, Horror 67 Kid, 678, gasoline when water falls on it), con la durata originale e messi in verticale.
 I diritti sono dei rispettivi autori.
@@ -73,6 +73,7 @@ I diritti sono dei rispettivi autori.
 | `sp05.mp4` | @amir_officiel_ | [TikTok](https://www.tiktok.com/@amir_officiel_/video/7391522355530534176) |
 | `sp06.mp4` | @aitch12 | [TikTok](https://www.tiktok.com/@aitch12/video/7394895857549708577) |
 | `sp07.mp4` | @gaelduram | [TikTok](https://www.tiktok.com/@gaelduram/video/7425826771096096005) |
+| `sp08.mp4` | @idkwhatusername466 | [TikTok](https://www.tiktok.com/@idkwhatusername466/video/7557839863555296524) |
 | `sp09.mp4` | @idkwhatusername466 | [TikTok](https://www.tiktok.com/@idkwhatusername466/video/7559719631397735692) |
 | `sp10.mp4` | @ewszxc59 | [TikTok](https://www.tiktok.com/@ewszxc59/video/7607873673755675912) |
 | `sp11.mp4` | @audihhstic | [TikTok](https://www.tiktok.com/@trashinatedlol/video/7608792280245308703) |
