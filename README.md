@@ -119,7 +119,7 @@ ti-conosco-gia/
 │   └── infografica.jpg         copertina del video
 ├── media/
 │   ├── bg/                     sfondi video delle sezioni
-│   └── ph/                     sfondi e video dentro il telefono (sp01–sp17: shitpost)
+│   └── ph/                     sfondi e video dentro il telefono (f_*: meme del feed, sp01–sp20: shitpost)
 ├── docs/
 │   ├── screenshots/            immagini di questo README
 │   ├── logo-chiaro.svg         logo per fondi scuri
