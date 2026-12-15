@@ -63,12 +63,40 @@ Il file 100067 ha un indirizzo diverso: `https://assets.mixkit.co/active_storage
 | `luna.mp4` | 4166 | chat |
 | `scarpe.mp4` | 4893 | negozio |
 | `aurora.mp4` | 4038 | notte |
-| `n1.mp4` … `n6.mp4` | 4064, 51611, 4384, 52082, 43925, 1236 | notte · «Ancora uno» |
 | `lago.mp4` | 1704 | fine della giornata |
+
+### Shitpost della scena Notte (`media/ph/sp01.mp4` … `sp17.mp4`)
+
+Video presi da TikTok (arabic shitpost, piccione 67, 12345678, letter pfp theory), tagliati a 8 secondi e messi in verticale.
+I diritti sono dei rispettivi autori.
+
+| File | Autore | Fonte |
+|---|---|---|
+| `sp01.mp4` | @uck.official | [TikTok](https://www.tiktok.com/@uck.official/video/7186327564481416453) |
+| `sp02.mp4` | @dimtracks | [TikTok](https://www.tiktok.com/@dimtracks/video/7230066650190466330) |
+| `sp03.mp4` | @pedromicrofone | [TikTok](https://www.tiktok.com/@pedromicrofone/video/7290568556738055429) |
+| `sp04.mp4` | @oatixapeez | [TikTok](https://www.tiktok.com/@literalytheboss/video/7372731387650116870) |
+| `sp05.mp4` | @amir_officiel_ | [TikTok](https://www.tiktok.com/@amir_officiel_/video/7391522355530534176) |
+| `sp06.mp4` | @aitch12 | [TikTok](https://www.tiktok.com/@aitch12/video/7394895857549708577) |
+| `sp07.mp4` | @gaelduram | [TikTok](https://www.tiktok.com/@gaelduram/video/7425826771096096005) |
+| `sp08.mp4` | @idkwhatusername466 | [TikTok](https://www.tiktok.com/@idkwhatusername466/video/7557839863555296524) |
+| `sp09.mp4` | @idkwhatusername466 | [TikTok](https://www.tiktok.com/@idkwhatusername466/video/7559719631397735692) |
+| `sp10.mp4` | @ewszxc59 | [TikTok](https://www.tiktok.com/@ewszxc59/video/7607873673755675912) |
+| `sp11.mp4` | @audihhstic | [TikTok](https://www.tiktok.com/@trashinatedlol/video/7608792280245308703) |
+| `sp12.mp4` | @inxcu_ | [TikTok](https://www.tiktok.com/@zjdkrualphavastufvastuf/video/7609783594759867679) |
+| `sp13.mp4` | @oscarsigmafriedrich | [TikTok](https://www.tiktok.com/@oscarsigmafriedrich/video/7610604852992806175) |
+| `sp14.mp4` | @zyzze3 | [TikTok](https://www.tiktok.com/@zyzze3/video/7614285994266774792) |
+| `sp15.mp4` | @pearmain1 | [TikTok](https://www.tiktok.com/@pearmain1/video/7618343009809108245) |
+| `sp16.mp4` | @bradar_pigeon | [TikTok](https://www.tiktok.com/@bradar_pigeon/video/7659229524755762454) |
+| `sp17.mp4` | @idkally_official | [TikTok](https://www.tiktok.com/@idkally_official/video/7684926925097225502) |
 
 ### Video infografico
 
 Filmati di sfondo: 4401, 11, 8744, 51611, 12262, 4437, 4745, 1704.
+
+## Logo
+
+Il logo (un telefono con un occhio, la pupilla è il punto rosso della registrazione) è stato disegnato per questo progetto: `favicon.svg`, `docs/logo-chiaro.svg`, `docs/logo-scuro.svg`.
 
 ## Caratteri
 
