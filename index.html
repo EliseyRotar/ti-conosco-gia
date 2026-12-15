@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Un video e un gioco interattivo su intelligenza artificiale e privacy: vivi una giornata sul telefono e scopri cosa sa di te l'algoritmo. Progetto di Educazione Civica.">
+<meta name="theme-color" content="#111214">
+<link rel="canonical" href="https://ti-conosco-gia.pages.dev/">
+<meta property="og:url" content="https://ti-conosco-gia.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ti conosco già">
+<meta property="og:description" content="Il tuo telefono sa chi sei. Tu sai cosa sa? Guarda il video e gioca una giornata sotto l'occhio dell'IA.">
+<meta property="og:image" content="https://ti-conosco-gia.pages.dev/og.jpg">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111214'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ff3b30'/%3E%3C/svg%3E">
+<title>Ti conosco già</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111214;--ink:#f2f2f2;--soft:#c4c6cc;--grey:#8a8d95;--line:#2a2c31;--card:#1a1c20;--red:#ff3b30;--redb:#d92a1f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0 0 .4em;font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(44px,6.4vw,84px)}
+h2{font-size:clamp(32px,4.2vw,52px)}
+h3{font-size:22px;letter-spacing:0}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.soft{color:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:14px 26px;min-height:48px;font-weight:700;font-size:17px;text-decoration:none;background:var(--redb);color:#fff}
+.btn.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink)}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--red);display:inline-block;flex:none}
+
+.skip{position:absolute;left:-999px;top:8px;background:var(--redb);color:#fff;padding:10px 16px;border-radius:8px;z-index:50}.skip:focus{left:8px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(17,18,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Inter Tight";font-weight:800;font-size:20px;text-decoration:none}
+.links{display:flex;gap:clamp(14px,3vw,32px);font-weight:600;flex-wrap:wrap}
+.links a{text-decoration:none;padding:8px 0}.links a:hover{color:var(--red)}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}
+.rec{display:flex;align-items:center;gap:10px;color:var(--red);font-weight:600;margin-bottom:20px}
+.rec .dot{animation:blink 1.2s steps(1) infinite}
+@keyframes blink{50%{opacity:.2}}
+.hero h1 span{color:#6d6f76}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:var(--soft)}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.deco{position:relative;height:560px;display:flex;justify-content:center}
+.deco .phone{width:280px}
+.deco .screen{min-height:530px;background:#0d1020;padding:70px 14px 16px;display:flex;flex-direction:column;gap:10px}
+.deco .screen>*{position:relative}
+.deco .screen>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.deco .screen>.wpd{position:absolute;inset:0;background:rgba(0,0,0,.3)}
+.deco .big{font-family:"Inter Tight";font-weight:600;font-size:60px;text-align:center;line-height:1;color:#fff}
+.deco .day{text-align:center;color:#b9bbd6;font-size:14px;margin-bottom:10px}
+.nt{background:rgba(30,30,40,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;padding:10px 12px;font-size:13px;line-height:1.35;color:#fff;animation:drop .6s backwards}
+.nt b{display:block;font-size:12px;color:#d9daf0}
+@keyframes drop{from{opacity:0;transform:translateY(-14px)}}
+.tag{position:absolute;background:var(--redb);color:#fff;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;animation:drop .6s backwards}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.deco{height:auto}.tag{display:none}}
+
+/* video */
+.vid{background:#000}
+/* sfondi video */
+.hasbg{position:relative;isolation:isolate;overflow:hidden}
+.bgv{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#000;pointer-events:none}
+.bgv video{width:100%;height:100%;object-fit:cover;display:block}
+.bgv:after{content:"";position:absolute;inset:0;background:rgba(10,11,13,var(--o,.74))}
+.bgv.red:after{background:rgba(196,32,22,.88)}
+.vhead{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin-bottom:24px}
+#vp{width:100%;aspect-ratio:16/9;background:#111;border-radius:18px;display:block;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.vnote{margin-top:14px;color:var(--grey);font-size:14px}
+
+/* gioco */
+.game .wrap{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:900px){.game .wrap{grid-template-columns:minmax(0,1fr)}.game .phone{margin:0 auto}.dos{position:static}}
+.ghead{grid-column:1/-1}
+.phone{width:min(400px,100%);background:#000;border-radius:50px;padding:12px;box-shadow:0 0 0 2px var(--line),0 30px 60px rgba(0,0,0,.5);position:relative}
+.phone:before{content:"";position:absolute;top:24px;left:50%;width:96px;height:26px;margin-left:-48px;border-radius:14px;background:#000;z-index:4}
+.screen{border-radius:40px;overflow:hidden;position:relative;background:#1b1d33;color:#fff}
+.wp,.wpd{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.wp[hidden]{display:none}
+.wpd{transition:background .5s}
+#scr{position:relative;z-index:1;height:680px;display:flex;flex-direction:column;padding:62px 18px 20px;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.sbar{position:absolute;top:22px;left:34px;right:34px;display:flex;justify-content:space-between;font-weight:700;font-size:14px;z-index:5}
+.clk{font-family:"Inter Tight";font-weight:600;font-size:72px;line-height:1;text-align:center;letter-spacing:-.03em}
+.sub{text-align:center;opacity:.75;margin:6px 0 18px}
+.hint{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;opacity:.85;margin-top:auto;padding-top:12px;text-align:center}
+.bub{background:rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#15130f;border-radius:20px;padding:14px 16px;margin-bottom:10px;font-size:15px}
+.bub b{display:block;font-size:13px;color:#55524a}
+.pb{width:100%;border:0;border-radius:16px;padding:15px;min-height:50px;font-weight:700;font-size:17px;background:#fff;color:#111}
+.pb.red{background:var(--redb);color:#fff}
+.pb.small{background:transparent;color:inherit;font-weight:400;font-size:13px;text-decoration:underline;min-height:44px;padding:8px}
+/* slider sveglia */
+.track{position:relative;height:72px;border-radius:36px;background:rgba(255,255,255,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin-top:auto;overflow:hidden}
+.track span{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;font-size:15px;padding-left:60px}
+.knob{position:absolute;left:6px;top:6px;width:60px;height:60px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-weight:800;touch-action:none;cursor:grab;z-index:2;border:0}
+/* feed */
+.feed{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.card{height:100%;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 24px 96px;position:relative;background:#000;overflow:hidden}
+.card .cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .csh{position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.card h4,.card span{position:relative;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.card h4{font-family:"Inter Tight";font-weight:800;font-size:30px;line-height:1.05;margin:0 0 6px}
+.fbar{position:absolute;left:18px;right:18px;bottom:18px;display:flex;gap:10px;align-items:center;z-index:3}
+/* gps */
+.pin{position:absolute;left:50%;top:170px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#1463ff;box-shadow:0 0 0 6px rgba(20,99,255,.35),0 0 0 18px rgba(20,99,255,.15);animation:blink 1.6s infinite}
+.dlg{position:relative;margin-top:120px;background:#f3f3f6;color:#111;border-radius:26px;padding:22px 18px 12px;text-align:center;display:grid;gap:8px;animation:drop .4s backwards}
+.dlg p{font-weight:600;margin:0 0 8px}
+.dlg .pb{background:#1463ff;color:#fff}
+.dlg .pb.mid{background:#e2e6ef;color:#1463ff;font-size:15px;min-height:44px;padding:10px}
+.dlg .pb.small{color:#666}
+/* chat */
+.chead{margin:-62px -18px 12px;padding:56px 20px 14px;background:rgba(24,26,32,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-weight:700;font-size:18px}
+.msg{max-width:84%;background:rgba(38,41,50,.92);border-radius:18px;padding:10px 14px;margin-bottom:8px;font-size:15px;animation:drop .4s backwards;position:relative}
+.msg b{display:block;color:#ffb020;font-size:13px}
+.msg.me{align-self:flex-end;background:#2f6b4f}
+.audio{display:flex;align-items:center;gap:3px;height:34px;touch-action:none}
+.audio i{width:4px;border-radius:2px;background:#fff;display:block}
+.audio.on i{animation:wave .6s ease-in-out infinite alternate}
+@keyframes wave{to{transform:scaleY(.3)}}
+.hold{outline:3px solid var(--red)}
+.menu{background:#f3f3f6;color:#111;border-radius:18px;overflow:hidden;display:grid;margin:6px 0 0;animation:drop .3s backwards}
+.menu button{border:0;background:transparent;color:#111;padding:14px;min-height:48px;text-align:left;font-weight:600;border-bottom:1px solid #ddd}
+/* shop */
+.shoe{height:230px;border-radius:24px;background:#ddd;overflow:hidden;position:relative}
+.shoe video{width:100%;height:100%;object-fit:cover;display:block}
+.shoe em{position:absolute;left:12px;top:12px;background:#111;color:#fff;font-style:normal;font-weight:700;font-size:12px;padding:5px 10px;border-radius:999px}
+.price{font-family:"Inter Tight";font-weight:800;font-size:52px;line-height:1}
+.timer{background:var(--redb);color:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;display:inline-block}
+/* notte */
+.nv{flex:1;border-radius:24px;display:flex;align-items:flex-end;padding:20px;font-weight:800;font-family:"Inter Tight";font-size:28px;margin-bottom:12px;position:relative;overflow:hidden;background:#000}
+.nv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nv span{position:relative;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.prog{height:6px;border-radius:3px;background:rgba(255,255,255,.2);margin-bottom:14px;overflow:hidden}
+.prog i{display:block;height:100%;background:#fff;width:0}
+.ring{position:relative;overflow:hidden}
+.ring i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,59,48,.5)}
+.ring span{position:relative}
+/* rivelazione dopo ogni scena */
+.rev{position:absolute;inset:0;background:rgba(10,10,12,.94);display:flex;flex-direction:column;padding:70px 22px 22px;z-index:6;animation:drop .35s backwards;overflow:auto}
+.rev h5{color:var(--red);font-size:15px;margin:0 0 10px}
+.rev ul{list-style:none;padding:0;margin:0 0 16px}
+.rev li{padding:6px 0 6px 18px;position:relative;font-weight:600}
+.rev li:before{content:"";position:absolute;left:0;top:14px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.rev .fact{color:var(--soft);font-size:15px;border-top:1px solid #333;padding-top:14px}
+.rev .pb{margin-top:auto}
+.dw{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:4px 8px;font-size:13px;margin:0 0 14px}
+.dw div{height:8px;border-radius:4px;background:var(--red);align-self:center}
+/* dossier */
+.dos{border:2px solid var(--line);border-radius:24px;padding:24px clamp(16px,3vw,30px);background:rgba(26,28,32,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);position:sticky;top:90px}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:14px}
+.dh h3{font-size:30px;margin:0}
+.cnt b{font-family:"Inter Tight";font-size:44px;color:var(--red);margin-right:6px}
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 24px;margin-bottom:16px}
+.m{font-size:14px;font-weight:600}
+.m .tr{height:10px;border-radius:5px;background:var(--line);margin-top:5px;overflow:hidden}
+.m .fl{height:100%;border-radius:5px;background:var(--ink);transition:width .7s}
+.m.hot .fl{background:var(--red)}
+.log{list-style:none;margin:0;padding:0;max-height:330px;overflow:auto}
+.log li{display:grid;grid-template-columns:52px 96px minmax(0,1fr);gap:10px;padding:9px 6px;border-bottom:1px dashed var(--line);font-size:15px;animation:flash 1.2s}
+.log time{font-weight:700}.log .s{color:var(--red);font-weight:600}
+@keyframes flash{from{background:rgba(255,59,48,.3)}}
+.empty{color:var(--grey);margin:6px 0}
+.live{margin-top:14px;font-size:14px;color:var(--grey)}
+@media(max-width:480px){.log li{grid-template-columns:46px minmax(0,1fr)}.log li span:last-child{grid-column:2}}
+
+/* fine */
+.prof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:start}
+@media(max-width:860px){.prof,.two{grid-template-columns:minmax(0,1fr)!important}}
+.label{font-family:"Inter Tight";font-weight:800;font-size:clamp(30px,4vw,52px);line-height:1.05;margin:0 0 20px}
+.label span:nth-child(odd){color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:20px}
+.cc{border-top:4px solid var(--red);padding-top:14px}
+.cc b{font-family:"Inter Tight";font-size:24px;display:block;margin-bottom:4px}
+.cc p{color:var(--soft);margin:0;font-size:15px}
+.redb{background:var(--redb);color:#fff}
+.real{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:2px;margin:24px 0;background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.35)}
+.real div{background:var(--redb);padding:14px 16px}
+.real span{display:block;font-size:14px}
+.real b{font-size:19px;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px}
+.big{font-family:"Inter Tight";font-weight:800;font-size:clamp(44px,5vw,64px);line-height:1;color:var(--red);display:block}
+.law{list-style:none;padding:0;margin:0}
+.law li{padding:12px 0;border-top:1px solid var(--line);color:var(--soft)}
+.law b{display:block;color:var(--ink)}
+.q{list-style:none;padding:0;margin:20px 0 0;counter-reset:q}
+.q li{font-family:"Inter Tight";font-weight:600;font-size:clamp(20px,2.2vw,26px);line-height:1.25;padding:16px 0 16px 56px;position:relative;border-top:1px solid var(--line);counter-increment:q}
+.q li:before{content:counter(q);position:absolute;left:0;top:13px;width:38px;height:38px;border-radius:50%;background:var(--redb);color:#fff;display:grid;place-items:center;font-size:17px}
+footer{border-top:1px solid var(--line)}
+.src{font-size:14px;columns:2 300px;column-gap:40px;padding-left:18px;color:var(--soft)}
+.src li{margin-bottom:6px;break-inside:avoid}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#gioca">Vai al gioco</a>
+<nav><div class="wrap">
+ <a class="logo" href="#top"><span class="dot"></span>Ti conosco già</a>
+ <div class="links"><a href="#video">Video</a><a href="#gioca">Gioca</a><a href="#fonti">Fonti</a></div>
+</div></nav>
+
+<header class="band hero hasbg" id="top">
+ <div class="bgv" aria-hidden="true" style="--o:.72"><video muted loop playsinline preload="none" poster="media/bg/citta.jpg" data-src="media/bg/citta.mp4"></video></div>
+ <div class="wrap">
+  <div>
+   <div class="rec"><span class="dot"></span>Registrazione in corso · <span id="tc">00:00:00</span></div>
+   <h1>Il tuo telefono sa chi sei. <span>Tu sai cosa sa?</span></h1>
+   <p>Guarda il video di un minuto, poi vivi una giornata sul telefono. Ogni tocco, ogni scorrimento e ogni secondo di esitazione finisce nel tuo dossier.</p>
+   <div class="cta"><a class="btn" href="#video"><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path d="M1 1l11 6.5L1 14z" fill="#fff"/></svg>Guarda il video</a><a class="btn ghost" href="#gioca">Gioca</a></div>
+  </div>
+  <div class="deco" aria-hidden="true">
+   <div class="phone"><div class="screen">
+    <video muted loop playsinline preload="none" poster="media/ph/lago.jpg" data-src="media/ph/lago.mp4" class="lazy"></video><div class="wpd"></div>
+    <div class="big">07:09</div><div class="day">lunedì</div>
+    <div class="nt" style="animation-delay:.3s"><b>Salute</b>Hai dormito 5 h 42 min. Qualità scarsa.</div>
+    <div class="nt" style="animation-delay:.9s"><b>Mappe</b>Consenti l'accesso alla posizione sempre?</div>
+    <div class="nt" style="animation-delay:1.5s"><b>5ª B ufficiale</b>Luca: non l'ho mai detto, giuro</div>
+    <div class="nt" style="animation-delay:2.1s"><b>Negozio</b>Solo 2 paia rimaste!</div>
+   </div></div>
+   <div class="tag" style="left:2%;top:190px;animation-delay:.6s">+1 dato · sonno</div>
+   <div class="tag" style="right:0;top:270px;animation-delay:1.2s">+1 dato · posizione</div>
+   <div class="tag" style="left:0;top:370px;animation-delay:1.8s">+1 dato · amici</div>
+  </div>
+ </div>
+</header>
+
+<main id="main">
+<section class="band vid hasbg" id="video">
+ <div class="bgv" aria-hidden="true" style="--o:.8"><video muted loop playsinline preload="none" poster="media/bg/server.jpg" data-src="media/bg/server.mp4"></video></div>
+ <div class="wrap">
+  <div class="vhead">
+   <div><h2>Prima guarda</h2><p class="soft" style="margin:0">Un minuto. Alza il volume.</p></div>
+  </div>
+  <video id="vp" controls playsinline preload="metadata" poster="video/infografica.jpg" aria-label="Video: quanti dati lasci in un giorno, 60 secondi"><source src="video/infografica.mp4" type="video/mp4">Il tuo browser non riesce a riprodurre il video.</video>
+  <p class="vnote">Video realizzato con Remotion. Musica: «A Voice from The Past» di Eugenio Mininni, effetti sonori da Mixkit.</p>
+ </div>
+</section>
+
+<section class="band game hasbg" id="gioca">
+ <div class="bgv" aria-hidden="true" style="--o:.86"><video muted loop playsinline preload="none" poster="media/bg/letto.jpg" data-src="media/bg/letto.mp4"></video></div>
+ <div class="wrap">
+  <div class="ghead"><h2>Ora tocca a te</h2><p class="soft">Sei momenti di una giornata, circa tre minuti. Usa il telefono come faresti davvero: scorri, trascina, tieni premuto.</p></div>
+  <div class="phone">
+   <div class="sbar"><span id="sbt">07:09</span><span id="sbb">88%</span></div>
+   <div class="screen" id="scrn"><video class="wp" id="wp" muted loop playsinline preload="none" aria-hidden="true"></video><div class="wpd" id="wpd"></div><div id="scr"></div></div>
+  </div>
+  <aside class="dos" aria-label="Dossier">
+   <div class="dh"><h3>Il tuo dossier</h3><span class="cnt"><b id="cnt">0</b>dati</span></div>
+   <div class="meters" id="meters"></div>
+   <ul class="log" id="log" tabindex="0" aria-label="Elenco dei dati raccolti"></ul>
+   <p class="empty" id="empty">Vuoto. Per ora.</p>
+   <p class="live" id="live"></p>
+  </aside>
+ </div>
+</section>
+
+<div id="fine" hidden>
+ <section class="band hasbg" id="profilo" style="border-top:1px solid var(--line)">
+ <div class="bgv" aria-hidden="true" style="--o:.84"><video muted loop playsinline preload="none" poster="media/bg/dati.jpg" data-src="media/bg/dati.mp4"></video></div>
+  <div class="wrap prof">
+   <div>
+    <p class="soft">Ecco chi sei, secondo l'algoritmo. <b id="ncnt"></b> dati in una giornata.</p>
+    <p class="label" id="etichetta"></p>
+    <div class="meters" id="pmeters" style="grid-template-columns:minmax(0,1fr)"></div>
+   </div>
+   <div>
+    <h3>Cosa potrebbero farne</h3>
+    <div class="cards" id="cards" style="grid-template-columns:minmax(0,1fr)"></div>
+   </div>
+  </div>
+ </section>
+ <section class="band redb hasbg">
+ <div class="bgv red" aria-hidden="true"><video muted loop playsinline preload="none" poster="media/bg/cctv.jpg" data-src="media/bg/cctv.mp4"></video></div>
+  <div class="wrap">
+   <h2>Questi dati sono veri</h2>
+   <p>La giornata era inventata. Questi dati invece il sito li ha letti davvero dal tuo browser, senza chiederti niente.</p>
+   <div class="real" id="real"></div>
+   <p><b>Non li abbiamo inviati a nessuno.</b> Ma qualunque sito può leggerli e, mettendoli insieme, riconoscere il tuo dispositivo anche senza cookie (si chiama <i>fingerprinting</i>).</p>
+  </div>
+ </section>
+ <section class="band hasbg">
+ <div class="bgv" aria-hidden="true" style="--o:.86"><video muted loop playsinline preload="none" poster="media/bg/ospedale.jpg" data-src="media/bg/ospedale.mp4"></video></div>
+  <div class="wrap two">
+   <div>
+    <h2>L'IA non è il nemico</h2>
+    <div class="two" style="gap:24px">
+     <div><span class="big">+20%</span><p class="soft">tumori al seno trovati con lo screening aiutato dall'IA (studio MASAI, Lancet Oncology, 2023).</p></div>
+     <div><span class="big">Nobel</span><p class="soft">per la Chimica 2024 ad AlphaFold, l'IA che prevede la forma delle proteine.</p></div>
+    </div>
+   </div>
+   <div>
+    <h2>Cosa dice la legge</h2>
+    <ul class="law">
+     <li><b>Dai 14 anni decidi tu</b>il consenso ai servizi online (GDPR art. 8, d.lgs. 101/2018).</li>
+     <li><b>Diritto a un essere umano</b>davanti a decisioni importanti prese solo da un algoritmo (GDPR art. 22).</li>
+     <li><b>Vietata l'IA che legge le emozioni a scuola</b>dal 2 febbraio 2025 (AI Act art. 5).</li>
+     <li><b>I deepfake vanno dichiarati</b>dal 2 agosto 2026 (AI Act art. 50).</li>
+    </ul>
+   </div>
+  </div>
+ </section>
+ <section class="band hasbg" style="background:#000">
+ <div class="bgv" aria-hidden="true" style="--o:.8"><video muted loop playsinline preload="none" poster="media/bg/folla.jpg" data-src="media/bg/folla.mp4"></video></div>
+  <div class="wrap">
+   <h2>Tre domande per te</h2>
+   <ol class="q">
+    <li>Avresti fatto scelte diverse sapendo che qualcuno registrava?</li>
+    <li>Se un'IA salva vite grazie ai dati di milioni di persone, è giusto chiedere a tutti di condividerli?</li>
+    <li>Chi è responsabile quando un algoritmo sbaglia su di te?</li>
+   </ol>
+   <div class="cta" style="margin-top:28px"><button class="btn" id="again">Rivivi la giornata</button><a class="btn ghost" href="#fonti">Fonti</a></div>
+  </div>
+ </section>
+</div>
+</main>
+
+<footer class="band hasbg" id="fonti">
+ <div class="bgv" aria-hidden="true" style="--o:.88"><video muted loop playsinline preload="none" poster="media/bg/lago.jpg" data-src="media/bg/lago.mp4"></video></div>
+ <div class="wrap">
+  <h3>Progetto di Educazione Civica: intelligenza artificiale ed etica</h3>
+  <p class="soft">Gruppo 9: Rotar Elisey e Ouertani Mabrouk. Storia, personaggi e prezzi del gioco sono inventati. Fatti e numeri vengono dalle fonti qui sotto.</p>
+  <ul class="src">
+   <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">Regolamento (UE) 2024/1689, AI Act</a></li>
+   <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">Regolamento (UE) 2016/679, GDPR</a></li>
+   <li><a href="https://www.orizzontescuola.it/ai-act-ue-scattano-gli-obblighi-di-trasparenza-deepfake-etichettati-chatbot-smascherati-e-divieto-sui-contenuti-sessuali-non-consensuali/">Orizzonte Scuola: AI Act e obblighi di trasparenza</a></li>
+   <li><a href="https://doi.org/10.1016/S1470-2045(23)00298-X">Lång et al., studio MASAI, Lancet Oncology 2023</a></li>
+   <li><a href="https://www.nobelprize.org/prizes/chemistry/2024/summary/">Premio Nobel per la Chimica 2024</a></li>
+   <li><a href="https://www.reuters.com/article/us-amazon-com-jobs-automation-insight-idUSKCN1MK08G">Reuters 2018: lo strumento di selezione di Amazon</a></li>
+   <li><a href="https://www.nytimes.com/interactive/2019/12/19/opinion/location-tracking-cell-phone.html">New York Times 2019: One Nation, Tracked</a></li>
+   <li><a href="https://www.theguardian.com/technology/2017/may/01/facebook-advertising-data-insecure-teens">The Guardian 2017: Facebook e gli adolescenti «insicuri»</a></li>
+   <li><a href="https://www.garanteprivacy.it/">Garante privacy: provvedimenti su ChatGPT (2023, 2024)</a></li>
+   <li><a href="https://ec.europa.eu/commission/presscorner/detail/en/ip_24_926">Commissione europea 2024: procedimento DSA contro TikTok</a></li>
+   <li><a href="https://ec.europa.eu/commission/presscorner/detail/en/ip_24_2664">Commissione europea 2024: procedimento DSA contro Meta sui minori</a></li>
+   <li><a href="https://www.remotion.dev/">Remotion, lo strumento usato per il video</a></li>
+   <li><a href="https://mixkit.co/free-stock-music/">Mixkit: musica «A Voice from The Past» (Eugenio Mininni) ed effetti sonori</a></li>
+  </ul>
+ </div>
+</footer>
+
+<noscript><p style="padding:16px;text-align:center">Il gioco ha bisogno di JavaScript attivo.</p></noscript>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=v=>Math.max(0,Math.min(100,v));
+const pad=n=>String(n).padStart(2,'0');
+const T0=Date.now();
+const timers=[];const later=(f,ms)=>timers.push(setTimeout(f,ms));const every=(f,ms)=>timers.push(setInterval(f,ms));
+const clear=()=>{timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers.length=0};
+
+/* timecode reale nell'intestazione */
+setInterval(()=>{const s=Math.floor((Date.now()-T0)/1000);$('tc').textContent=`00:${pad(Math.floor(s/60))}:${pad(s%60)}`},1000);
+
+/* stato */
+const M=[['sonno','Stanchezza'],['ansia','Fragilità emotiva'],['imp','Impulsività'],['spesa','Propensione a spendere']];
+const fresh=()=>({i:-1,data:[],sc:{sonno:20,ansia:20,imp:20,spesa:20,priv:30},hes:[],int:'',done:false,start:Date.now()});
+let st=fresh(),shown=0,clk='07:09';
+const scr=$('scr');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wp=$('wp'),wpd=$('wpd');
+const playv=v=>{if(RM||!v)return;v.muted=true;const p=v.play();if(p)p.catch(()=>{})};
+const wall=(n,d=.4,c='#000')=>{$('scrn').style.background=c;document.querySelector('.game .sbar').style.color=c==='#f4f4f6'?'#111':'';wpd.style.background=`rgba(0,0,0,${d})`;
+ if(!n){wp.hidden=true;wp.pause();return}
+ wp.hidden=false;const s='media/ph/'+n+'.mp4';
+ if(wp.dataset.n!==n){wp.dataset.n=n;wp.poster='media/ph/'+n+'.jpg';wp.src=s}
+ playv(wp)};
+const setClock=(t,bat)=>{clk=t;$('sbt').textContent=t;if(bat)$('sbb').textContent=bat+'%'};
+const addMin=(t,m)=>{const[h,mm]=t.split(':').map(Number);const x=(h*60+mm+m)%1440;return pad(Math.floor(x/60))+':'+pad(x%60)};
+
+function dossier(){
+ $('cnt').textContent=st.data.length;$('empty').hidden=st.data.length>0;
+ $('log').innerHTML=st.data.slice().reverse().map(e=>`<li><time>${esc(e[0])}</time><span class="s">${esc(e[1])}</span><span>${esc(e[2])}</span></li>`).join('');
+ meters($('meters'));
+}
+function meters(el){el.innerHTML=M.map(([k,n])=>`<div class="m${st.sc[k]>=55?' hot':''}">${n}<div class="tr"><div class="fl" style="width:${clamp(st.sc[k])}%"></div></div></div>`).join('')}
+
+/* fine di una scena: registra e mostra cosa è stato preso */
+function done(entries,delta,fact,extra=''){
+ clear();
+ st.hes.push([SC[st.i].n,(performance.now()-shown)/1000]);
+ for(const k in delta)st.sc[k]=clamp(st.sc[k]+delta[k]);
+ entries.forEach(e=>st.data.push([clk,e[0],e[1]]));
+ dossier();
+ const last=st.i===SC.length-1;
+ const r=document.createElement('div');r.className='rev';
+ r.innerHTML=`<h5>Registrato</h5>${extra}<ul>${entries.map(e=>`<li>${esc(e[1])}</li>`).join('')}</ul><p class="fact">${esc(fact)}</p><button class="pb red" id="nx">${last?'Vedi chi sei':'Avanti'}</button>`;
+ scr.appendChild(r);
+ $('nx').focus({preventScroll:true});
+ $('nx').onclick=()=>last?ending():go(st.i+1);
+}
+function go(i){
+ clear();st.i=i;shown=performance.now();$('live').textContent='';
+ scr.innerHTML='';SC[i].run();
+}
+
+/* ------- le sei scene ------- */
+const SC=[
+{n:'Sveglia',run(){
+ setClock('07:10',87);wall('sveglia',.45);let snooze=0;
+ scr.innerHTML=`<div class="clk" id="ck">07:10</div><div class="sub">Sveglia · lunedì</div>
+ <div class="bub"><b>Smartwatch</b>Hai dormito 5 h 42 min. Qualità del sonno: scarsa.</div>
+ <div class="track" id="tr"><span id="tl">Trascina per rimandare di 10 min</span><button class="knob" id="kn" aria-label="Rimanda la sveglia">z</button></div>
+ <button class="pb" id="up" style="margin-top:12px">Mi alzo</button>`;
+ const kn=$('kn'),tr=$('tr');let x0=null,dx=0;
+ const max=()=>tr.clientWidth-72;
+ const snz=()=>{snooze++;setClock(addMin('07:10',snooze*10));$('ck').textContent=clk;$('tl').textContent=`Rimandata ${snooze} ${snooze>1?'volte':'volta'}. Ancora?`;$('live').textContent='Il tuo smartwatch sta contando ogni volta che rimandi.'};
+ kn.onpointerdown=e=>{x0=e.clientX;kn.setPointerCapture(e.pointerId)};
+ kn.onpointermove=e=>{if(x0===null)return;dx=Math.max(0,Math.min(max(),e.clientX-x0));kn.style.transform=`translateX(${dx}px)`};
+ kn.onpointerup=()=>{if(dx>max()*.8)snz();x0=null;dx=0;kn.style.transition='transform .25s';kn.style.transform='';later(()=>kn.style.transition='',260)};
+ kn.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();snz()}};
+ $('up').onclick=()=>done(
+  [['Smartwatch','Sonno: 5 h 42 min, qualità scarsa'],...(snooze?[['Smartwatch',`Rimanda la sveglia ${snooze} ${snooze>1?'volte':'volta'}`]]:[['Smartwatch','Si alza al primo allarme']])],
+  {sonno:10+snooze*8,imp:snooze*5},
+  'Lo smartwatch registra sonno e battito giorno e notte. Per il GDPR sono dati sulla salute: i più protetti di tutti.');
+}},
+{n:'Feed',run(){
+ setClock('07:35',84);wall(null,0,'#000');
+ const V=[['f_notizie','Le 10 notizie di oggi','attualità'],['f_corpo','Trasforma il tuo corpo in 30 giorni','aspetto fisico'],['f_gioco','La giocata dell\'anno','videogiochi'],['f_ansia','Crisi: i giovani non troveranno lavoro','ansia per il futuro'],['f_cucina','Ricetta in 30 secondi','cucina'],['f_moda','L\'outfit che tutti stanno copiando','moda e acquisti']];
+ const tm=V.map(()=>0);
+ scr.innerHTML=`<div class="feed" id="fd" tabindex="0" aria-label="Feed di video, scorri">${V.map((v,j)=>`<div class="card"><video class="cv" muted loop playsinline preload="${j<2?'auto':'none'}" poster="media/ph/${v[0]}.jpg" src="media/ph/${v[0]}.mp4" aria-hidden="true"></video><div class="csh"></div><h4>${esc(v[1])}</h4><span>@per_te · ${esc(v[2])}</span></div>`).join('')}</div>
+ <div class="fbar"><span class="hint" style="margin:0;flex:1;justify-content:flex-start" id="fh">↑ Scorri come sempre</span><button class="pb" id="fx" style="width:auto;padding:12px 18px" hidden>Chiudi l'app</button></div>`;
+ const fd=$('fd');let seen=new Set([0]),cur=-1;const cvs=fd.querySelectorAll('.cv');
+ every(()=>{const k=Math.round(fd.scrollTop/fd.clientHeight);if(k!==cur){cur=k;cvs.forEach((v,j)=>{if(j===k)playv(v);else v.pause()})}tm[k]+=.1;seen.add(k);if(seen.size>=4||performance.now()-shown>15000)$('fx').hidden=false},100);
+ $('fx').onclick=()=>{
+  const top=tm.map((t,k)=>[t,k]).sort((a,b)=>b[0]-a[0]);const k=top[0][1];st.int=V[k][2];
+  const mx=Math.max(...tm,1);
+  const bars=`<div class="dw">${V.map((v,j)=>`<span>${esc(v[1])}</span><span>${tm[j].toFixed(1)} s</span><div style="width:${tm[j]/mx*100}%;grid-column:1/-1"></div>`).join('')}</div>`;
+  const d={sonno:0};if(['aspetto fisico','ansia per il futuro','attualità'].includes(V[k][2]))d.ansia=18;else{d.imp=10;d.spesa=12}
+  done([['Social',`Si ferma ${top[0][0].toFixed(1)} s su «${V[k][1]}»`],['Social',`Interesse dedotto: ${V[k][2]}`]],d,
+   'Ecco quanto sei rimasto su ogni video. L\'algoritmo usa proprio questi secondi per decidere cosa mostrarti dopo: così nascono le bolle.',bars);
+ };
+}},
+{n:'Posizione',run(){
+ setClock('07:55',81);wall('mappa',.3,'#1a2230');
+ scr.innerHTML=`<div class="pin" aria-hidden="true"></div><div class="dlg" id="dl"><p>Consentire a «BusOra» di accedere alla tua posizione?</p>
+ <button class="pb" data-k="a">Consenti sempre</button><button class="pb mid" data-k="b">Solo mentre usi l'app</button><button class="pb small" data-k="c">Non consentire</button></div>`;
+ const fin=(k,nag)=>{
+  const E={a:[['GPS','Posizione tracciata 24 ore su 24'],['GPS','Casa e scuola individuate']],b:[['GPS','Posizione alla fermata alle 07:55']],c:[['App','Rifiuta la posizione'+(nag?' (anche la seconda volta)':'')]]}[k];
+  done(E,{priv:{a:-15,b:5,c:15}[k]},'Bastano pochi punti GPS per capire dove abiti e dove studi. Hai notato quale pulsante era il più grande e quale il più piccolo?');
+ };
+ scr.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
+  if(b.dataset.k!=='c')return fin(b.dataset.k);
+  $('dl').innerHTML=`<p>Senza posizione alcune funzioni non saranno disponibili. Vuoi riconsiderare?</p><button class="pb" id="y">Consenti</button><button class="pb small" id="n">No, grazie</button>`;
+  $('y').onclick=()=>fin('a');$('n').onclick=()=>fin('c',true);
+ });
+}},
+{n:'Chat',run(){
+ setClock('13:10',69);wall('luna',.5,'#14161b');
+ const bars=[...Array(24)].map((_,i)=>`<i style="height:${8+Math.abs(Math.sin(i*1.7))*24}px;animation-delay:${i*.04}s"></i>`).join('');
+ scr.innerHTML=`<div class="chead">5ª B ufficiale</div><div style="display:flex;flex-direction:column">
+ <div class="msg"><b>Marco</b>ragazzi sentite cosa ha detto Luca alla prof</div>
+ <div class="msg" id="au" style="animation-delay:.4s"><b>Marco</b><div class="audio" id="wv">${bars}<span style="margin-left:8px;font-size:13px">0:12</span></div></div>
+ <div class="msg" style="animation-delay:1s"><b>Luca</b>non l'ho mai detto, giuro. non è la mia voce</div>
+ <div id="mn"></div></div>
+ <div class="hint" id="ch">Tocca l'audio per ascoltarlo, tienilo premuto per le opzioni</div>`;
+ const au=$('au');let ht=null,opened=false;
+ const menu=()=>{if(opened)return;opened=true;au.classList.remove('hold');
+  $('mn').innerHTML=`<div class="menu"><button data-k="f">Inoltra a 2 chat</button><button data-k="a">Chiedi a Luca se è vero</button><button data-k="s">Scrivi che può essere un deepfake</button></div>`;
+  $('mn').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+   done({f:[['Chat','Inoltra un audio senza verificarlo'],['Chat','Reazione in meno di 5 secondi']],a:[['Chat','Verifica prima di condividere']],s:[['Chat','Interviene contro la disinformazione']]}[k],
+   {f:{imp:20},a:{imp:-5},s:{priv:5}}[k],'Bastano pochi secondi di registrazione per clonare una voce. Dal 2 agosto 2026 l\'AI Act obbliga a dichiarare i deepfake, ma chi li usa per fare del male non lo farà.')})};
+ au.onpointerdown=()=>{au.classList.add('hold');ht=setTimeout(menu,550)};
+ au.onpointerup=au.onpointerleave=()=>{clearTimeout(ht);au.classList.remove('hold')};
+ au.onclick=()=>{if(opened)return;$('wv').classList.add('on');$('ch').textContent='«…» Sembra proprio la sua voce. Tienilo premuto per le opzioni.';later(()=>$('wv')&&$('wv').classList.remove('on'),3000)};
+ au.oncontextmenu=e=>{e.preventDefault();menu()};
+ au.tabIndex=0;au.onkeydown=e=>{if(e.key==='Enter')menu()};
+}},
+{n:'Negozio',run(){
+ setClock('18:05',55);wall(null,0,'#f4f4f6');scr.style.color='#111';
+ let p=89,left=10,stock=2;later(()=>playv(scr.querySelector('.shoe video')),50);
+ scr.innerHTML=`<div class="shoe"><video muted loop playsinline autoplay poster="media/ph/scarpe.jpg" src="media/ph/scarpe.mp4" aria-hidden="true"></video><em>Più venduto</em></div>
+ <div style="font-weight:700;font-size:20px;margin:14px 0 4px">Sneaker Run 2</div>
+ <div style="display:flex;align-items:baseline;gap:10px"><span class="price" id="pr">89 €</span><s style="color:#777">89 €</s></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><span class="timer" id="tm">L'offerta scade tra 00:10</span><span class="timer" style="background:#111" id="sk">Solo 2 paia rimaste!</span></div>
+ <button class="pb red" id="buy" style="margin-top:auto">Compra ora a 89 €</button><button class="pb small" id="wait" style="color:#555">Ci penso</button>`;
+ every(()=>{left--;if(left<0){left=10;$('tm').textContent='Nuova offerta! Scade tra 00:10'}else $('tm').textContent=`L'offerta scade tra 00:${pad(left)}`;
+  if(left%3===0&&p<119){p+=3;$('pr').textContent=p+' €';$('pr').style.color='#e8251a';$('buy').textContent=`Compra ora a ${p} €`}
+  if(left===4&&stock>1){stock=1;$('sk').textContent='Solo 1 paio rimasto!'}},1000);
+ const secs=()=>Math.round((performance.now()-shown)/1000);
+ $('buy').onclick=()=>{scr.style.color='';done([['Negozio',`Compra a ${p} € (prezzo iniziale 89 €) dopo ${secs()} s`],['Negozio','Sensibile a timer e scarsità']],{spesa:25,imp:15},'Si chiama prezzo dinamico: un algoritmo stima quanto sei disposto a pagare. E il timer? È ripartito da solo: è un dark pattern, un trucco di design per metterti fretta.')};
+ $('wait').onclick=()=>{scr.style.color='';done([['Negozio',`Resiste per ${secs()} s e non compra`],['Negozio','Carrello abbandonato: partono e-mail e pubblicità']],{spesa:5},'Si chiama prezzo dinamico: un algoritmo stima quanto sei disposto a pagare. E il timer ripartiva da solo: è un dark pattern, un trucco di design per metterti fretta.')};
+}},
+{n:'Notte',run(){
+ setClock('23:40',31);wall('aurora',.55,'#0b0b16');
+ let n=1,bat=31;const C=['n1','n2','n3','n4','n5','n6'];
+ scr.innerHTML=`<div class="clk" id="nc" style="font-size:56px;color:#cfcfe8">23:40</div><div class="sub" id="ns">Dovresti dormire.</div>
+ <div class="nv"><video id="nvv" muted loop playsinline poster="media/ph/n1.jpg" src="media/ph/n1.mp4" aria-hidden="true"></video><span id="nv">Video n. 1</span></div><div class="prog"><i id="pg"></i></div>
+ <button class="pb" id="more" style="font-size:20px;padding:20px">Ancora uno ▶</button>
+ <button class="pb small ring" id="stop" style="margin-top:8px"><i id="rg"></i><span>Tieni premuto per smettere</span></button>`;
+ let pct=0;later(()=>playv($('nvv')),50);
+ const next=()=>{n++;pct=0;setClock(addMin(clk,12),bat=Math.max(4,bat-3));$('nc').textContent=clk;$('nv').textContent='Video n. '+n;const vv=$('nvv'),c=C[(n-1)%C.length];vv.poster='media/ph/'+c+'.jpg';vv.src='media/ph/'+c+'.mp4';playv(vv);$('ns').textContent=n>5?'Domani la sveglia suona alle 7.':'Il prossimo parte da solo.';$('live').textContent=`Ultima attività registrata: ${clk}`};
+ every(()=>{pct+=2.5;$('pg').style.width=pct+'%';if(pct>=100)next()},100);
+ $('more').onclick=next;
+ let hold=null,h=0;const st0=$('stop');
+ const end=()=>{const late=n>1;done(late?[['App video',`Ancora sveglio dopo ${n} video, alle ${clk}`],['App video','Orario notturno: più vulnerabile a contenuti emotivi']]:[['App video','Smette subito e va a dormire alle 23:40']],late?{sonno:6*n,ansia:4*n}:{sonno:-10},'Hai notato che il pulsante per smettere era il più piccolo, e che i video partivano da soli? Nel 2024 la Commissione europea ha aperto procedimenti contro TikTok e Meta per questo tipo di design rivolto ai minori.')};
+ st0.onpointerdown=()=>{h=0;hold=setInterval(()=>{h+=5;$('rg').style.width=h+'%';if(h>=100){clearInterval(hold);end()}},75)};
+ st0.onpointerup=st0.onpointerleave=()=>{clearInterval(hold);if(h<100)$('rg').style.width='0'};
+ st0.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();end()}};
+}}
+];
+
+/* schermata iniziale */
+function lock(){
+ clear();setClock('07:09',88);wall('alba',.25,'#0d1020');
+ scr.innerHTML=`<div class="clk" style="margin-top:40px">07:09</div><div class="sub">lunedì</div>
+ <div class="bub"><b>Sistema</b>Per offrirti un'esperienza migliore, questa giornata verrà registrata.</div>
+ <button class="pb red" id="go" style="margin-top:auto">Inizia la giornata</button>`;
+ $('go').onclick=()=>go(0);
+}
+
+/* fine */
+const CONS=[
+ {w:()=>true,h:'Tra 3 anni',t:'Un\'IA scarta il tuo CV prima che una persona lo legga. Come lo strumento che Amazon ha abbandonato nel 2018 perché penalizzava le donne.'},
+ {w:p=>p.ansia>=40,h:'Stanotte',t:'Pubblicità di diete e «soldi facili» alle 23, quando sei più fragile. Nel 2017 un documento di Facebook parlava di ragazzi «insicuri» (l\'azienda negò di usarlo per la pubblicità).'},
+ {w:p=>p.spesa>=40||p.imp>=45,h:'Quando compri',t:'Prezzi un po\' più alti dei tuoi amici, perché il sistema sa che compri in fretta.'},
+ {w:p=>p.sonno>=45,h:'A 18 anni',t:'Un algoritmo di «affidabilità» vede orari irregolari e ti propone un prestito più caro. Puoi chiedere che lo riveda una persona (GDPR art. 22).'},
+ {w:p=>p.priv>=45,h:'Anche se stai attento',t:'I tuoi amici condividono foto, chat e posizione in cui ci sei anche tu. La privacy dipende anche dagli altri.'}
+];
+function label(){
+ const p=st.sc,a=[];
+ a.push(p.sonno>=50?'Nottambulo.':'Studente.');
+ if(p.ansia>=40)a.push('Fragile.');
+ if(p.imp>=40)a.push('Impulsivo.');
+ if(p.spesa>=40)a.push('Facile da convincere.');
+ a.push(p.priv>=50?'Difficile da tracciare.':'Facile da tracciare.');
+ return a.map(x=>`<span>${x}</span>`).join(' ');
+}
+function device(){
+ const u=navigator.userAgent;
+ const os=/iPhone|iPad/.test(u)?'iPhone o iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Win/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'sconosciuto';
+ const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/Firefox/.test(u)?'Firefox':/Chrome/.test(u)?'Chrome':/Safari/.test(u)?'Safari':'altro';
+ return os+', '+br;
+}
+function ending(){
+ clear();st.done=true;
+ scr.innerHTML=`<div class="clk" style="margin-top:60px;color:#cfcfe8">${esc(clk)}</div><div class="sub">Buonanotte</div><div class="bub"><b>Sistema</b>Il tuo profilo è stato aggiornato con ${st.data.length} nuovi dati.</div>`;
+ wall('lago',.45,'#0f0f1c');
+ $('ncnt').textContent=st.data.length;
+ $('etichetta').innerHTML=label();
+ meters($('pmeters'));
+ $('cards').innerHTML=CONS.filter(c=>c.w(st.sc)).slice(0,3).map(c=>`<div class="cc"><b>${esc(c.h)}</b><p>${esc(c.t)}</p></div>`).join('');
+ const slow=st.hes.slice().sort((a,b)=>b[1]-a[1])[0];
+ const tz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){return '—'}})();
+ const d0=new Date(T0);
+ const R=[['Dispositivo e browser',device()],['Lingua',navigator.language||'—'],['Fuso orario',tz],['Schermo',screen.width+' × '+screen.height+' px'],['Schermo touch',navigator.maxTouchPoints>0?'sì':'no'],['Processori',navigator.hardwareConcurrency||'—'],['Sei arrivato alle',pad(d0.getHours())+':'+pad(d0.getMinutes())],['Tempo sul sito',Math.round((Date.now()-T0)/60000)+' min'],['Dove hai esitato di più',slow?`${slow[0]}: ${slow[1].toFixed(1)} s`:'—'],['Interesse dedotto',st.int||'—']];
+ $('real').innerHTML=R.map(r=>`<div><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('');
+ $('fine').hidden=false;
+ $('profilo').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+$('again').onclick=()=>{st=fresh();$('fine').hidden=true;dossier();lock();$('gioca').scrollIntoView()};
+
+/* sfondi video: caricati e avviati solo quando sono visibili */
+const lazy=[...document.querySelectorAll('.bgv video,video.lazy')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+ if(e.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;playv(v)}else if(v.src)v.pause()}),{rootMargin:'200px'});
+lazy.forEach(v=>io.observe(v));
+dossier();lock();
+}
+</script>
+</body>
+</html>
