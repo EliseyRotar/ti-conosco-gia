@@ -53,21 +53,15 @@ Il file 100067 ha un indirizzo diverso: `https://assets.mixkit.co/active_storage
 |---|---|---|
 | `alba.mp4` | 4357 | schermata iniziale |
 | `sveglia.mp4` | 27028 | sveglia |
-| `f_notizie.mp4` | 41212 | feed · notizie |
-| `f_corpo.mp4` | 52107 | feed · palestra |
-| `f_gioco.mp4` | 51612 | feed · videogiochi |
-| `f_ansia.mp4` | 8744 | feed · ansia per il futuro |
-| `f_cucina.mp4` | 12171 | feed · cucina |
-| `f_moda.mp4` | 44542 | feed · moda |
 | `mappa.mp4` | 11 | richiesta della posizione |
 | `luna.mp4` | 4166 | chat |
 | `scarpe.mp4` | 4893 | negozio |
 | `aurora.mp4` | 4038 | notte |
 | `lago.mp4` | 1704 | fine della giornata |
 
-### Shitpost della scena Notte (`media/ph/sp01.mp4` … `sp17.mp4`)
+### Shitpost della scena Notte (`media/ph/sp01.mp4` … `sp20.mp4`)
 
-Video presi da TikTok (arabic shitpost, piccione 67, 12345678, letter pfp theory), tagliati a 8 secondi e messi in verticale.
+Video presi da TikTok (arabic shitpost, piccione 67, 12345678, letter pfp theory, Horror 67 Kid, 678, gasoline when water falls on it), con la durata originale e messi in verticale.
 I diritti sono dei rispettivi autori.
 
 | File | Autore | Fonte |
@@ -89,6 +83,22 @@ I diritti sono dei rispettivi autori.
 | `sp15.mp4` | @pearmain1 | [TikTok](https://www.tiktok.com/@pearmain1/video/7618343009809108245) |
 | `sp16.mp4` | @bradar_pigeon | [TikTok](https://www.tiktok.com/@bradar_pigeon/video/7659229524755762454) |
 | `sp17.mp4` | @idkally_official | [TikTok](https://www.tiktok.com/@idkally_official/video/7684926925097225502) |
+| `sp18.mp4` | @ranker.de | [TikTok](https://www.tiktok.com/@ranker.de/video/7545894272944393494) |
+| `sp19.mp4` | @thatrandom_dude1 | [TikTok](https://www.tiktok.com/@thatrandom_dude1/video/7698794806838840598) |
+| `sp20.mp4` | @mikediamond1 | [TikTok](https://www.tiktok.com/@mikediamond1/video/7647297310115826974) |
+
+### Meme famosi nel feed del mattino (`media/ph/f_*.mp4`)
+
+Video presi da TikTok, con la durata originale, messi in verticale e senza audio. I diritti sono dei rispettivi autori.
+
+| File | Meme | Autore | Fonte |
+|---|---|---|---|
+| `f_notizie.mp4` | Sweet Brown, "Ain't nobody got time for that" | @viral_classics | [TikTok](https://www.tiktok.com/@viral_classics/video/7515761082875596054) |
+| `f_corpo.mp4` | Ronnie Coleman, "Lightweight baby" | @ronniecoleman8x | [TikTok](https://www.tiktok.com/@ronniecoleman8x/video/7280582270686121258) |
+| `f_gioco.mp4` | Leeroy Jenkins | @greenskulltok | [TikTok](https://www.tiktok.com/@greenskulltok/video/6961127892453477638) |
+| `f_ansia.mp4` | Coffin dance | @kdekilowtf | [TikTok](https://www.tiktok.com/@kdekilowtf/video/6810114295246900486) |
+| `f_cucina.mp4` | Salt Bae | @djmartinjensen | [TikTok](https://www.tiktok.com/@djmartinjensen/video/7171772755958877445) |
+| `f_moda.mp4` | "Very demure, very mindful" | @joolieannie | [TikTok](https://www.tiktok.com/@joolieannie/video/7402416445969239338) |
 
 ### Video infografico
 
