@@ -118,7 +118,7 @@ ti-conosco-gia/
 │   ├── infografica.mp4         il video di 60 secondi
 │   └── infografica.jpg         copertina del video
 ├── media/
-│   ├── bg/                     sfondi video delle sezioni
+│   ├── bg/                     video in cima alla pagina e due foto di sfondo
 │   ├── ph/                     sfondi e video dentro il telefono (f_*: meme del feed, sp01–sp20 tranne sp05, sp06 e sp17: shitpost)
 │   └── sfx/                    suoneria della sveglia
 ├── docs/
