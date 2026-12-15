@@ -430,7 +430,7 @@ const SC=[
 }},
 {n:'Feed',run(){
  setClock('07:35',84);wall(null,0,'#000');
- const V=[['f_notizie','Le 10 notizie di oggi','attualità'],['f_corpo','Trasforma il tuo corpo in 30 giorni','aspetto fisico'],['f_gioco','La giocata dell\'anno','videogiochi'],['f_ansia','Crisi: i giovani non troveranno lavoro','ansia per il futuro'],['f_cucina','Ricetta in 30 secondi','cucina'],['f_moda','L\'outfit che tutti stanno copiando','moda e acquisti']];
+ const V=[['f_notizie','L\'intervista del TG che ha fatto il giro del mondo','attualità'],['f_corpo','Lightweight baby: allenati come lui','aspetto fisico'],['f_gioco','LEEROY JENKINS: la giocata più famosa di sempre','videogiochi'],['f_ansia','Crisi: i giovani non troveranno lavoro','ansia per il futuro'],['f_cucina','La bistecca più costosa d\'Instagram','cucina'],['f_moda','Very demure, very mindful: il look dell\'anno','moda e acquisti']];
  const tm=V.map(()=>0);
  scr.innerHTML=`<div class="feed" id="fd" tabindex="0" aria-label="Feed di video, scorri">${V.map((v,j)=>`<div class="card"><video class="cv" muted loop playsinline preload="${j<2?'auto':'none'}" poster="media/ph/${v[0]}.jpg" src="media/ph/${v[0]}.mp4" aria-hidden="true"></video><div class="csh"></div><h4>${esc(v[1])}</h4><span>@per_te · ${esc(v[2])}</span></div>`).join('')}</div>
  <div class="fbar"><span class="hint" style="margin:0;flex:1;justify-content:flex-start" id="fh">↑ Scorri come sempre</span><button class="pb" id="fx" style="width:auto;padding:12px 18px" hidden>Chiudi l'app</button></div>`;
@@ -497,7 +497,7 @@ const SC=[
 }},
 {n:'Notte',run(){
  setClock('23:40',31);wall('aurora',.55,'#0b0b16');
- let n=1,bat=31,snd=false;const C=Array.from({length:17},(_,i)=>'sp'+String(i+1).padStart(2,'0')).sort(()=>Math.random()-.5);
+ let n=1,bat=31,snd=false;const C=Array.from({length:20},(_,i)=>'sp'+String(i+1).padStart(2,'0')).sort(()=>Math.random()-.5);
  scr.innerHTML=`<div class="clk" id="nc" style="font-size:56px;color:#cfcfe8">23:40</div><div class="sub" id="ns">Dovresti dormire.</div>
  <div class="nv"><video id="nvv" muted playsinline poster="media/ph/${C[0]}.jpg" src="media/ph/${C[0]}.mp4" aria-hidden="true"></video><button class="snd" id="snd" aria-pressed="false">Audio: no</button><span id="nv">Video n. 1</span></div><div class="prog"><i id="pg"></i></div>
  <button class="pb" id="more" style="font-size:20px;padding:20px">Ancora uno ▶</button>
