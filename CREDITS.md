@@ -89,7 +89,7 @@ I diritti sono dei rispettivi autori.
 
 ### Meme famosi nel feed del mattino (`media/ph/f_*.mp4`)
 
-Video presi da TikTok, con la durata originale, messi in verticale e senza audio. I diritti sono dei rispettivi autori.
+Video presi da TikTok, con la durata originale, messi in verticale e con l'audio originale. I diritti sono dei rispettivi autori.
 
 | File | Meme | Autore | Fonte |
 |---|---|---|---|
