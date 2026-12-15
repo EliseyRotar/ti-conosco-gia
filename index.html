@@ -501,7 +501,7 @@ const SC=[
 }},
 {n:'Notte',run(){
  setClock('23:40',31);wall('aurora',.55,'#0b0b16');
- let n=1,bat=31;const C=['sp19','sp18',...Array.from({length:16},(_,i)=>'sp'+String(i+1).padStart(2,'0')).concat('sp20').sort(()=>Math.random()-.5)];
+ let n=1,bat=31;const C=['sp19','sp18','sp20',...Array.from({length:16},(_,i)=>'sp'+String(i+1).padStart(2,'0')).sort(()=>Math.random()-.5)];
  scr.innerHTML=`<div class="clk" id="nc" style="font-size:56px;color:#cfcfe8">23:40</div><div class="sub" id="ns">Dovresti dormire.</div>
  <div class="nv"><video id="nvv" playsinline poster="media/ph/${C[0]}.jpg" src="media/ph/${C[0]}.mp4" aria-hidden="true"></video><button class="snd" id="snd" aria-pressed="true">Audio: sì</button><span id="nv">Video n. 1</span></div><div class="prog"><i id="pg"></i></div>
  <button class="pb" id="more" style="font-size:20px;padding:20px">Ancora uno ▶</button>
