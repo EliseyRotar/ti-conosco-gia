@@ -140,7 +140,7 @@ ti-conosco-gia/
 
 - **Nessun dato inviato:** i dati del gioco e quelli letti dal browser restano nella pagina e spariscono quando la chiudi.
 - **Tastiera:** ogni gesto ha un'alternativa (Invio sulla sveglia, sulla chat e sul pulsante per smettere).
-- **Movimento ridotto:** con *riduci movimento* attivo, animazioni e video di sfondo si fermano.
+- **Movimento ridotto:** con *riduci movimento* attivo le animazioni si fermano; i video invece partono comunque, e il bottone ⏸ nella barra in alto li ferma tutti (la scelta viene ricordata).
 - **Leggibilità:** contrasti controllati con [axe](https://github.com/dequelabs/axe-core), nessuna violazione su desktop e mobile.
 
 ## Fonti
