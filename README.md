@@ -1,5 +1,10 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo-chiaro.svg">
+  <img src="docs/logo-scuro.svg" alt="Logo di Ti conosco già: un telefono con un occhio rosso" width="96">
+</picture>
+
 # Ti conosco già
 
 **Il tuo telefono sa chi sei. Tu sai cosa sa?**
@@ -53,7 +58,7 @@ Il sito non dice «l'IA è cattiva»: mostra anche che cosa fa di buono e chiude
 | 07:55 | Posizione | scegli un pulsante | se concedi il GPS (con un *dark pattern*) |
 | 13:10 | Chat | tocca e tieni premuto | se inoltri un audio falso senza verificarlo |
 | 18:05 | Negozio | compra o aspetta | quanto paghi sotto un timer finto |
-| 23:40 | Notte | «Ancora uno» o tieni premuto per smettere | a che ora smetti, quanto sei vulnerabile |
+| 23:40 | Notte | guardi shitpost uno dopo l'altro: «Ancora uno» o tieni premuto per smettere | a che ora smetti, quanto sei vulnerabile |
 
 Accanto al telefono, **il dossier** si riempie in tempo reale.
 
@@ -107,14 +112,18 @@ Poi apri <http://localhost:8000>. Aprire `index.html` con un doppio clic funzion
 ti-conosco-gia/
 ├── index.html                  il sito: pagina, stile e gioco
 ├── og.jpg                      anteprima per i link condivisi
+├── favicon.svg, favicon.ico     icona della scheda del browser
+├── apple-touch-icon.png        icona per la schermata Home
 ├── video/
 │   ├── infografica.mp4         il video di 60 secondi
 │   └── infografica.jpg         copertina del video
 ├── media/
 │   ├── bg/                     sfondi video delle sezioni
-│   └── ph/                     sfondi e video dentro il telefono
+│   └── ph/                     sfondi e video dentro il telefono (sp01–sp17: shitpost)
 ├── docs/
 │   ├── screenshots/            immagini di questo README
+│   ├── logo-chiaro.svg         logo per fondi scuri
+│   ├── logo-scuro.svg          logo per fondi chiari
 │   └── social-preview.jpg      immagine per l'anteprima su GitHub
 ├── .github/workflows/pages.yml pubblicazione su GitHub Pages
 ├── CREDITS.md                  fonti di musica, effetti e filmati
@@ -152,6 +161,7 @@ Storia, personaggi e prezzi del gioco sono inventati. Fatti e numeri vengono dal
 ## Crediti e licenza
 
 - **Codice:** licenza [MIT](LICENSE).
+- **Logo:** disegnato per questo progetto.
 - **Musica, effetti sonori e filmati:** di terzi, sotto la licenza dei loro autori. L'elenco completo è in [CREDITS.md](CREDITS.md).
 
 ## Autori
