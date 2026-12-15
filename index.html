@@ -48,6 +48,10 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px
 .logo{display:flex;align-items:center;gap:8px;font-family:"Inter Tight";font-weight:800;font-size:20px;text-decoration:none}
 .links{display:flex;gap:clamp(14px,3vw,32px);font-weight:600;flex-wrap:wrap}
 .links a{text-decoration:none;padding:8px 0}.links a:hover{color:var(--red)}
+.vt{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--line);border-radius:999px;background:none;color:inherit;cursor:pointer;flex:none}.vt:hover{color:var(--red)}.vt svg{width:14px;height:14px;fill:currentColor}
+.logo{white-space:nowrap}
+@media(max-width:430px){nav .wrap{padding:12px;gap:10px}.logo{font-size:16px;gap:6px}.logo .mark{width:26px;height:26px}.links{gap:10px;font-size:14px;flex-wrap:nowrap}.vt{width:32px;height:32px}}
+@media(max-width:340px){.links a[href="#fonti"]{display:none}}
 
 /* hero */
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}
@@ -212,7 +216,7 @@ footer{border-top:1px solid var(--line)}
 <a class="skip" href="#gioca">Vai al gioco</a>
 <nav><div class="wrap">
  <a class="logo" href="#top"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="15" y="4" width="34" height="56" rx="9" fill="none" stroke="currentColor" stroke-width="5"/><path d="M21 32C26 24 38 24 43 32C38 40 26 40 21 32Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><circle cx="32" cy="32" r="4.5" fill="#ff3b30"/></svg>Ti conosco già</a>
- <div class="links"><a href="#video">Video</a><a href="#gioca">Gioca</a><a href="#fonti">Fonti</a></div>
+ <div class="links" style="align-items:center"><a href="#video">Video</a><a href="#gioca">Gioca</a><a href="#fonti">Fonti</a><button class="vt" id="vt" aria-pressed="false" aria-label="Ferma i video di sfondo" title="Ferma i video di sfondo"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg></button></div>
 </div></nav>
 
 <header class="band hero hasbg" id="top">
@@ -374,7 +378,8 @@ let st=fresh(),shown=0,clk='07:09';
 const scr=$('scr');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wp=$('wp'),wpd=$('wpd');
-const playv=v=>{if(RM||!v)return;v.muted=true;const p=v.play();if(p)p.catch(()=>{})};
+let VOFF=false;try{VOFF=localStorage.getItem('ticg_voff')==='1'}catch(e){}
+const playv=v=>{if(VOFF||!v)return;v.muted=true;const p=v.play();if(p)p.catch(()=>{})};
 let AUD=true;
 const playa=v=>{if(!v)return;v.muted=!AUD;const p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(()=>{})})};
 const sndBtn=(b,vs)=>{const u=()=>{b.textContent='Audio: '+(AUD?'sì':'no');b.setAttribute('aria-pressed',AUD)};u();b.onclick=()=>{AUD=!AUD;u();vs().forEach(v=>{v.muted=!AUD;if(AUD&&!v.paused)v.play().catch(()=>{})})}};
@@ -439,7 +444,7 @@ const SC=[
  scr.innerHTML=`<div class="feed" id="fd" tabindex="0" aria-label="Feed di video, scorri">${V.map((v,j)=>`<div class="card"><video class="cv" loop playsinline preload="${j<2?'auto':'none'}" poster="media/ph/${v[0]}.jpg" src="media/ph/${v[0]}.mp4" aria-hidden="true"></video><div class="csh"></div><h4>${esc(v[1])}</h4><span>@per_te · ${esc(v[2])}</span></div>`).join('')}</div><button class="snd fs" id="fsnd" aria-pressed="true">Audio: sì</button>
  <div class="fbar"><span class="hint" style="margin:0;flex:1;justify-content:flex-start" id="fh">↑ Scorri come sempre</span><button class="pb" id="fx" style="width:auto;padding:12px 18px" hidden>Chiudi l'app</button></div>`;
  const fd=$('fd');let seen=new Set([0]),cur=-1;const cvs=fd.querySelectorAll('.cv');sndBtn($('fsnd'),()=>[...cvs]);
- every(()=>{const k=Math.round(fd.scrollTop/fd.clientHeight);if(k!==cur){cur=k;cvs.forEach((v,j)=>{if(j===k&&!RM)playa(v);else v.pause()})}tm[k]+=.1;seen.add(k);if(seen.size>=4||performance.now()-shown>15000)$('fx').hidden=false},100);
+ every(()=>{const k=Math.round(fd.scrollTop/fd.clientHeight);if(k!==cur){cur=k;cvs.forEach((v,j)=>{if(j===k&&!VOFF)playa(v);else v.pause()})}tm[k]+=.1;seen.add(k);if(seen.size>=4||performance.now()-shown>15000)$('fx').hidden=false},100);
  $('fx').onclick=()=>{
   const top=tm.map((t,k)=>[t,k]).sort((a,b)=>b[0]-a[0]);const k=top[0][1];st.int=V[k][2];
   const mx=Math.max(...tm,1);
@@ -478,8 +483,8 @@ const SC=[
   $('mn').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
    done({f:[['Chat','Inoltra un audio senza verificarlo'],['Chat','Reazione in meno di 5 secondi']],a:[['Chat','Verifica prima di condividere']],s:[['Chat','Interviene contro la disinformazione']]}[k],
    {f:{imp:20},a:{imp:-5},s:{priv:5}}[k],'Bastano pochi secondi di registrazione per clonare una voce. Dal 2 agosto 2026 l\'AI Act obbliga a dichiarare i deepfake, ma chi li usa per fare del male non lo farà.')})};
- au.onpointerdown=()=>{au.classList.add('hold');ht=setTimeout(menu,550)};
- au.onpointerup=au.onpointerleave=()=>{clearTimeout(ht);au.classList.remove('hold')};
+ au.onpointerdown=e=>{try{au.setPointerCapture(e.pointerId)}catch(_){}au.classList.add('hold');clearTimeout(ht);ht=setTimeout(menu,550)};
+ au.onpointerup=au.onpointercancel=e=>{clearTimeout(ht);au.classList.remove('hold');try{au.releasePointerCapture(e.pointerId)}catch(_){}};
  au.onclick=()=>{if(opened)return;$('wv').classList.add('on');$('ch').textContent='«…» Sembra proprio la sua voce. Tienilo premuto per le opzioni.';later(()=>$('wv')&&$('wv').classList.remove('on'),3000)};
  au.oncontextmenu=e=>{e.preventDefault();menu()};
  au.tabIndex=0;au.onkeydown=e=>{if(e.key==='Enter')menu()};
@@ -508,7 +513,7 @@ const SC=[
  <button class="pb small ring" id="stop" style="margin-top:8px"><i id="rg"></i><span>Tieni premuto per smettere</span></button>`;
  const play=()=>playa($('nvv'));
   sndBtn($('snd'),()=>[$('nvv')]);
- let pct=0;later(()=>{if(!RM)play()},50);
+ let pct=0;later(()=>{if(!VOFF)play()},50);
  const next=()=>{n++;pct=0;setClock(addMin(clk,12),bat=Math.max(4,bat-3));$('nc').textContent=clk;$('nv').textContent='Video n. '+n;const vv=$('nvv'),c=C[(n-1)%C.length];vv.poster='media/ph/'+c+'.jpg';vv.src='media/ph/'+c+'.mp4';play();$('ns').textContent=n>5?'Domani la sveglia suona alle 7.':'Il prossimo parte da solo.';$('live').textContent=`Ultima attività registrata: ${clk}`};
  every(()=>{const vv=$('nvv');pct=vv&&vv.duration&&!vv.paused?vv.currentTime/vv.duration*100:pct+100/80;$('pg').style.width=Math.min(pct,100)+'%';if(pct>=99.5||(vv&&vv.ended))next()},100);
  $('more').onclick=()=>next();
@@ -572,9 +577,20 @@ $('again').onclick=()=>{st=fresh();$('fine').hidden=true;dossier();lock();$('gio
 
 /* sfondi video: caricati e avviati solo quando sono visibili */
 const lazy=[...document.querySelectorAll('.bgv video,video.lazy')];
+const vis=new Set();
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
- if(e.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;playv(v)}else if(v.src)v.pause()}),{rootMargin:'200px'});
+ if(e.isIntersecting){vis.add(v);if(!v.src&&v.dataset.src)v.src=v.dataset.src;playv(v)}else{vis.delete(v);if(v.src)v.pause()}}),{rootMargin:'200px'});
 lazy.forEach(v=>io.observe(v));
+/* bottone per fermare o riavviare tutti i video (WCAG 2.2.2) */
+const vt=$('vt');
+const vtUi=()=>{const l=VOFF?'Riavvia i video di sfondo':'Ferma i video di sfondo';vt.setAttribute('aria-pressed',VOFF);vt.setAttribute('aria-label',l);vt.title=l;
+ vt.innerHTML=VOFF?'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg>':'<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>'};
+vt.onclick=()=>{VOFF=!VOFF;try{localStorage.setItem('ticg_voff',VOFF?'1':'0')}catch(e){}vtUi();
+ if(VOFF){document.querySelectorAll('.bgv video,video.lazy,#scrn video').forEach(v=>v.pause());return}
+ vis.forEach(playv);const w=$('wp');if(w&&w.src&&!w.hidden)playv(w);
+ const fd=$('fd');if(fd){const c=fd.querySelectorAll('.cv')[Math.round(fd.scrollTop/fd.clientHeight)];if(c)playa(c)}
+ const nv=$('nvv');if(nv)playa(nv);const sh=scr.querySelector('.shoe video');if(sh)playv(sh)};
+vtUi();
 dossier();lock();
 }
 </script>
