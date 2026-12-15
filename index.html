@@ -395,7 +395,7 @@ function meters(el){el.innerHTML=M.map(([k,n])=>`<div class="m${st.sc[k]>=55?' h
 
 /* fine di una scena: registra e mostra cosa è stato preso */
 function done(entries,delta,fact,extra=''){
- clear();scr.querySelectorAll('video').forEach(v=>v.pause());
+ clear();scr.querySelectorAll('video,audio').forEach(v=>v.pause());
  st.hes.push([SC[st.i].n,(performance.now()-shown)/1000]);
  for(const k in delta)st.sc[k]=clamp(st.sc[k]+delta[k]);
  entries.forEach(e=>st.data.push([clk,e[0],e[1]]));
@@ -419,10 +419,10 @@ const SC=[
  scr.innerHTML=`<div class="clk" id="ck">07:10</div><div class="sub">Sveglia · lunedì</div>
  <div class="bub"><b>Smartwatch</b>Hai dormito 5 h 42 min. Qualità del sonno: scarsa.</div>
  <div class="track" id="tr"><span id="tl">Trascina per rimandare di 10 min</span><button class="knob" id="kn" aria-label="Rimanda la sveglia">z</button></div>
- <button class="pb" id="up" style="margin-top:12px">Mi alzo</button>`;
- const kn=$('kn'),tr=$('tr');let x0=null,dx=0;
+ <button class="pb" id="up" style="margin-top:12px">Mi alzo</button><audio id="ring" loop preload="auto" src="media/sfx/sveglia.mp3"></audio><button class="snd fs" id="ssnd" aria-pressed="true">Audio: sì</button>`;
+ const kn=$('kn'),tr=$('tr'),ring=$('ring');let x0=null,dx=0;sndBtn($('ssnd'),()=>[ring]);playa(ring);
  const max=()=>tr.clientWidth-72;
- const snz=()=>{snooze++;setClock(addMin('07:10',snooze*10));$('ck').textContent=clk;$('tl').textContent=`Rimandata ${snooze} ${snooze>1?'volte':'volta'}. Ancora?`;$('live').textContent='Il tuo smartwatch sta contando ogni volta che rimandi.'};
+ const snz=()=>{snooze++;ring.pause();ring.currentTime=0;later(()=>playa(ring),2500);setClock(addMin('07:10',snooze*10));$('ck').textContent=clk;$('tl').textContent=`Rimandata ${snooze} ${snooze>1?'volte':'volta'}. Ancora?`;$('live').textContent='Il tuo smartwatch sta contando ogni volta che rimandi.'};
  kn.onpointerdown=e=>{x0=e.clientX;kn.setPointerCapture(e.pointerId)};
  kn.onpointermove=e=>{if(x0===null)return;dx=Math.max(0,Math.min(max(),e.clientX-x0));kn.style.transform=`translateX(${dx}px)`};
  kn.onpointerup=()=>{if(dx>max()*.8)snz();x0=null;dx=0;kn.style.transition='transform .25s';kn.style.transform='';later(()=>kn.style.transition='',260)};
@@ -501,7 +501,7 @@ const SC=[
 }},
 {n:'Notte',run(){
  setClock('23:40',31);wall('aurora',.55,'#0b0b16');
- let n=1,bat=31;const C=['sp19','sp18','sp20',...Array.from({length:16},(_,i)=>'sp'+String(i+1).padStart(2,'0')).filter(c=>c!=='sp13').sort(()=>Math.random()-.5)];
+ let n=1,bat=31;const C=['sp19','sp18','sp20',...Array.from({length:16},(_,i)=>'sp'+String(i+1).padStart(2,'0')).filter(c=>c!=='sp08').sort(()=>Math.random()-.5)];
  scr.innerHTML=`<div class="clk" id="nc" style="font-size:56px;color:#cfcfe8">23:40</div><div class="sub" id="ns">Dovresti dormire.</div>
  <div class="nv"><video id="nvv" playsinline poster="media/ph/${C[0]}.jpg" src="media/ph/${C[0]}.mp4" aria-hidden="true"></video><button class="snd" id="snd" aria-pressed="true">Audio: sì</button><span id="nv">Video n. 1</span></div><div class="prog"><i id="pg"></i></div>
  <button class="pb" id="more" style="font-size:20px;padding:20px">Ancora uno ▶</button>
