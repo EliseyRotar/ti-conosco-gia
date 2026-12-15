@@ -80,7 +80,8 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px
 /* sfondi video */
 .hasbg{position:relative;isolation:isolate;overflow:hidden}
 .bgv{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#000;pointer-events:none}
-.bgv video{width:100%;height:100%;object-fit:cover;display:block}
+.bgv video,.bgv img{width:100%;height:100%;object-fit:cover;display:block}
+.bgv img{filter:blur(3px) saturate(.8);transform:scale(1.06)}
 .bgv:after{content:"";position:absolute;inset:0;background:rgba(10,11,13,var(--o,.74))}
 .bgv.red:after{background:rgba(196,32,22,.88)}
 .vhead{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin-bottom:24px}
@@ -246,7 +247,6 @@ footer{border-top:1px solid var(--line)}
 
 <main id="main">
 <section class="band vid hasbg" id="video">
- <div class="bgv" aria-hidden="true" style="--o:.8"><video muted loop playsinline preload="none" poster="media/bg/server.jpg" data-src="media/bg/server.mp4"></video></div>
  <div class="wrap">
   <div class="vhead">
    <div><h2>Prima guarda</h2><p class="soft" style="margin:0">Un minuto. Alza il volume.</p></div>
@@ -257,7 +257,6 @@ footer{border-top:1px solid var(--line)}
 </section>
 
 <section class="band game hasbg" id="gioca">
- <div class="bgv" aria-hidden="true" style="--o:.86"><video muted loop playsinline preload="none" poster="media/bg/letto.jpg" data-src="media/bg/letto.mp4"></video></div>
  <div class="wrap">
   <div class="ghead"><h2>Ora tocca a te</h2><p class="soft">Sei momenti di una giornata, circa tre minuti. Usa il telefono come faresti davvero: scorri, trascina, tieni premuto.</p></div>
   <div class="phone">
@@ -276,7 +275,6 @@ footer{border-top:1px solid var(--line)}
 
 <div id="fine" hidden>
  <section class="band hasbg" id="profilo" style="border-top:1px solid var(--line)">
- <div class="bgv" aria-hidden="true" style="--o:.84"><video muted loop playsinline preload="none" poster="media/bg/dati.jpg" data-src="media/bg/dati.mp4"></video></div>
   <div class="wrap prof">
    <div>
     <p class="soft">Ecco chi sei, secondo l'algoritmo. <b id="ncnt"></b> dati in una giornata.</p>
@@ -290,7 +288,6 @@ footer{border-top:1px solid var(--line)}
   </div>
  </section>
  <section class="band redb hasbg">
- <div class="bgv red" aria-hidden="true"><video muted loop playsinline preload="none" poster="media/bg/cctv.jpg" data-src="media/bg/cctv.mp4"></video></div>
   <div class="wrap">
    <h2>Questi dati sono veri</h2>
    <p>La giornata era inventata. Questi dati invece il sito li ha letti davvero dal tuo browser, senza chiederti niente.</p>
@@ -299,7 +296,7 @@ footer{border-top:1px solid var(--line)}
   </div>
  </section>
  <section class="band hasbg">
- <div class="bgv" aria-hidden="true" style="--o:.86"><video muted loop playsinline preload="none" poster="media/bg/ospedale.jpg" data-src="media/bg/ospedale.mp4"></video></div>
+ <div class="bgv" aria-hidden="true" style="--o:.86"><img src="media/bg/ospedale.jpg" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap two">
    <div>
     <h2>L'IA non è il nemico</h2>
@@ -320,7 +317,7 @@ footer{border-top:1px solid var(--line)}
   </div>
  </section>
  <section class="band hasbg" style="background:#000">
- <div class="bgv" aria-hidden="true" style="--o:.8"><video muted loop playsinline preload="none" poster="media/bg/folla.jpg" data-src="media/bg/folla.mp4"></video></div>
+ <div class="bgv" aria-hidden="true" style="--o:.8"><img src="media/bg/folla.jpg" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap">
    <h2>Tre domande per te</h2>
    <ol class="q">
@@ -335,7 +332,6 @@ footer{border-top:1px solid var(--line)}
 </main>
 
 <footer class="band hasbg" id="fonti">
- <div class="bgv" aria-hidden="true" style="--o:.88"><video muted loop playsinline preload="none" poster="media/bg/lago.jpg" data-src="media/bg/lago.mp4"></video></div>
  <div class="wrap">
   <h3>Progetto di Educazione Civica: intelligenza artificiale ed etica</h3>
   <p class="soft">Gruppo 9: Rotar Elisey e Ouertani Mabrouk. Storia, personaggi e prezzi del gioco sono inventati. Fatti e numeri vengono dalle fonti qui sotto.</p>
