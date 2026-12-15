@@ -145,6 +145,7 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px
 .nv{flex:1;border-radius:24px;display:flex;align-items:flex-end;padding:20px;font-weight:800;font-family:"Inter Tight";font-size:28px;margin-bottom:12px;position:relative;overflow:hidden;background:#000}
 .nv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .snd{position:absolute;top:12px;right:12px;z-index:2;border:0;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-weight:700;font-size:13px;padding:8px 12px;min-height:36px}
+.snd.fs{top:48px;right:14px;z-index:3}
 .nv span{position:relative;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.7)}
 .prog{height:6px;border-radius:3px;background:rgba(255,255,255,.2);margin-bottom:14px;overflow:hidden}
 .prog i{display:block;height:100%;background:#fff;width:0}
@@ -374,6 +375,9 @@ const scr=$('scr');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wp=$('wp'),wpd=$('wpd');
 const playv=v=>{if(RM||!v)return;v.muted=true;const p=v.play();if(p)p.catch(()=>{})};
+let AUD=true;
+const playa=v=>{if(!v)return;v.muted=!AUD;const p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(()=>{})})};
+const sndBtn=(b,vs)=>{const u=()=>{b.textContent='Audio: '+(AUD?'sì':'no');b.setAttribute('aria-pressed',AUD)};u();b.onclick=()=>{AUD=!AUD;u();vs().forEach(v=>{v.muted=!AUD;if(AUD&&!v.paused)v.play().catch(()=>{})})}};
 const wall=(n,d=.4,c='#000')=>{$('scrn').style.background=c;document.querySelector('.game .sbar').style.color=c==='#f4f4f6'?'#111':'';wpd.style.background=`rgba(0,0,0,${d})`;
  if(!n){wp.hidden=true;wp.pause();return}
  wp.hidden=false;const s='media/ph/'+n+'.mp4';
@@ -432,10 +436,10 @@ const SC=[
  setClock('07:35',84);wall(null,0,'#000');
  const V=[['f_notizie','L\'intervista del TG che ha fatto il giro del mondo','attualità'],['f_corpo','Lightweight baby: allenati come lui','aspetto fisico'],['f_gioco','LEEROY JENKINS: la giocata più famosa di sempre','videogiochi'],['f_ansia','Crisi: i giovani non troveranno lavoro','ansia per il futuro'],['f_cucina','La bistecca più costosa d\'Instagram','cucina'],['f_moda','Very demure, very mindful: il look dell\'anno','moda e acquisti']];
  const tm=V.map(()=>0);
- scr.innerHTML=`<div class="feed" id="fd" tabindex="0" aria-label="Feed di video, scorri">${V.map((v,j)=>`<div class="card"><video class="cv" muted loop playsinline preload="${j<2?'auto':'none'}" poster="media/ph/${v[0]}.jpg" src="media/ph/${v[0]}.mp4" aria-hidden="true"></video><div class="csh"></div><h4>${esc(v[1])}</h4><span>@per_te · ${esc(v[2])}</span></div>`).join('')}</div>
+ scr.innerHTML=`<div class="feed" id="fd" tabindex="0" aria-label="Feed di video, scorri">${V.map((v,j)=>`<div class="card"><video class="cv" loop playsinline preload="${j<2?'auto':'none'}" poster="media/ph/${v[0]}.jpg" src="media/ph/${v[0]}.mp4" aria-hidden="true"></video><div class="csh"></div><h4>${esc(v[1])}</h4><span>@per_te · ${esc(v[2])}</span></div>`).join('')}</div><button class="snd fs" id="fsnd" aria-pressed="true">Audio: sì</button>
  <div class="fbar"><span class="hint" style="margin:0;flex:1;justify-content:flex-start" id="fh">↑ Scorri come sempre</span><button class="pb" id="fx" style="width:auto;padding:12px 18px" hidden>Chiudi l'app</button></div>`;
- const fd=$('fd');let seen=new Set([0]),cur=-1;const cvs=fd.querySelectorAll('.cv');
- every(()=>{const k=Math.round(fd.scrollTop/fd.clientHeight);if(k!==cur){cur=k;cvs.forEach((v,j)=>{if(j===k)playv(v);else v.pause()})}tm[k]+=.1;seen.add(k);if(seen.size>=4||performance.now()-shown>15000)$('fx').hidden=false},100);
+ const fd=$('fd');let seen=new Set([0]),cur=-1;const cvs=fd.querySelectorAll('.cv');sndBtn($('fsnd'),()=>[...cvs]);
+ every(()=>{const k=Math.round(fd.scrollTop/fd.clientHeight);if(k!==cur){cur=k;cvs.forEach((v,j)=>{if(j===k&&!RM)playa(v);else v.pause()})}tm[k]+=.1;seen.add(k);if(seen.size>=4||performance.now()-shown>15000)$('fx').hidden=false},100);
  $('fx').onclick=()=>{
   const top=tm.map((t,k)=>[t,k]).sort((a,b)=>b[0]-a[0]);const k=top[0][1];st.int=V[k][2];
   const mx=Math.max(...tm,1);
@@ -497,18 +501,17 @@ const SC=[
 }},
 {n:'Notte',run(){
  setClock('23:40',31);wall('aurora',.55,'#0b0b16');
- let n=1,bat=31,snd=false;const C=Array.from({length:20},(_,i)=>'sp'+String(i+1).padStart(2,'0')).sort(()=>Math.random()-.5);
+ let n=1,bat=31;const C=Array.from({length:20},(_,i)=>'sp'+String(i+1).padStart(2,'0')).sort(()=>Math.random()-.5);
  scr.innerHTML=`<div class="clk" id="nc" style="font-size:56px;color:#cfcfe8">23:40</div><div class="sub" id="ns">Dovresti dormire.</div>
- <div class="nv"><video id="nvv" muted playsinline poster="media/ph/${C[0]}.jpg" src="media/ph/${C[0]}.mp4" aria-hidden="true"></video><button class="snd" id="snd" aria-pressed="false">Audio: no</button><span id="nv">Video n. 1</span></div><div class="prog"><i id="pg"></i></div>
+ <div class="nv"><video id="nvv" playsinline poster="media/ph/${C[0]}.jpg" src="media/ph/${C[0]}.mp4" aria-hidden="true"></video><button class="snd" id="snd" aria-pressed="true">Audio: sì</button><span id="nv">Video n. 1</span></div><div class="prog"><i id="pg"></i></div>
  <button class="pb" id="more" style="font-size:20px;padding:20px">Ancora uno ▶</button>
  <button class="pb small ring" id="stop" style="margin-top:8px"><i id="rg"></i><span>Tieni premuto per smettere</span></button>`;
- const play=()=>{const vv=$('nvv');if(!vv)return;vv.muted=!snd;const p=vv.play();if(p)p.catch(()=>{vv.muted=true;vv.play().catch(()=>{})})};
- const setSnd=v=>{snd=v;const b=$('snd');b.textContent='Audio: '+(v?'sì':'no');b.setAttribute('aria-pressed',v);$('nvv').muted=!v};
- $('snd').onclick=()=>{setSnd(!snd);play()};
+ const play=()=>playa($('nvv'));
+  sndBtn($('snd'),()=>[$('nvv')]);
  let pct=0;later(()=>{if(!RM)play()},50);
  const next=()=>{n++;pct=0;setClock(addMin(clk,12),bat=Math.max(4,bat-3));$('nc').textContent=clk;$('nv').textContent='Video n. '+n;const vv=$('nvv'),c=C[(n-1)%C.length];vv.poster='media/ph/'+c+'.jpg';vv.src='media/ph/'+c+'.mp4';play();$('ns').textContent=n>5?'Domani la sveglia suona alle 7.':'Il prossimo parte da solo.';$('live').textContent=`Ultima attività registrata: ${clk}`};
  every(()=>{const vv=$('nvv');pct=vv&&vv.duration&&!vv.paused?vv.currentTime/vv.duration*100:pct+100/80;$('pg').style.width=Math.min(pct,100)+'%';if(pct>=99.5||(vv&&vv.ended))next()},100);
- $('more').onclick=()=>{if(!snd)setSnd(true);next()};
+ $('more').onclick=()=>next();
  let hold=null,h=0;const st0=$('stop');
  const end=()=>{const late=n>1;done(late?[['App video',`Ancora sveglio dopo ${n} video, alle ${clk}`],['App video','Orario notturno: più vulnerabile a contenuti emotivi']]:[['App video','Smette subito e va a dormire alle 23:40']],late?{sonno:6*n,ansia:4*n}:{sonno:-10},'Hai notato che il pulsante per smettere era il più piccolo, e che i video partivano da soli? Nel 2024 la Commissione europea ha aperto procedimenti contro TikTok e Meta per questo tipo di design rivolto ai minori.')};
  st0.onpointerdown=()=>{h=0;hold=setInterval(()=>{h+=5;$('rg').style.width=h+'%';if(h>=100){clearInterval(hold);end()}},75)};
