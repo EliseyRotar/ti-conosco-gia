@@ -36,16 +36,10 @@ I filmati sono stati tagliati, ritagliati e ricompressi.
 
 | File | ID Mixkit | Soggetto |
 |---|---|---|
-| `citta.mp4` | 4401 | incrocio pieno di persone |
-| `server.mp4` | 23282 | corridoio di un data center |
-| `letto.mp4` | 100067 | ragazza a letto con il telefono |
-| `dati.mp4` | 12262 | matrice di dati |
-| `cctv.mp4` | 31372 | ripresa di una telecamera di sorveglianza |
-| `ospedale.mp4` | 4745 | medico in un corridoio d'ospedale |
-| `folla.mp4` | 4437 | strada affollata |
-| `lago.mp4` | 1704 | lago sotto le stelle |
+| `citta.mp4` | 4401 | incrocio pieno di persone (video in cima alla pagina) |
+| `ospedale.jpg` | 4745 | medico in un corridoio d'ospedale (fotogramma, sezione «L'IA non è il nemico») |
+| `folla.jpg` | 4437 | strada affollata (fotogramma, sezione «Tre domande per te») |
 
-Il file 100067 ha un indirizzo diverso: `https://assets.mixkit.co/active_storage/video_items/100067/1719879296/100067-video-720.mp4`
 
 ### Telefono del gioco (`media/ph/`)
 
