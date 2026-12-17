@@ -184,14 +184,21 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px
 .price{font-family:"Inter Tight";font-weight:800;font-size:52px;line-height:1}
 .timer{background:var(--redb);color:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;display:inline-block}
 /* notte */
-.nv{flex:1;margin-left:-8px;margin-right:-8px;border-radius:22px;display:flex;align-items:flex-end;padding:20px;font-weight:800;font-family:"Inter Tight";font-size:28px;margin-bottom:12px;position:relative;overflow:hidden;background:#000}
-.nv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .snd{position:absolute;top:12px;right:12px;z-index:2;border:0;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-weight:700;font-size:13px;padding:8px 12px;min-height:36px}
 .snd.fs{top:48px;right:14px;z-index:3}
-.nv span{position:relative;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.7)}
 .prog{height:6px;border-radius:3px;background:rgba(255,255,255,.2);margin-bottom:14px;overflow:hidden}
 .prog i{display:block;height:100%;background:#fff;width:0}
 .ring{position:relative;overflow:hidden}
+.nvf{position:absolute;inset:0;z-index:0;background:#000}
+.nvf video{width:100%;height:100%;object-fit:cover;display:block}
+.nsh{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),transparent 22%,transparent 45%,rgba(0,0,0,.88))}
+.npill{position:absolute;top:88px;left:50%;transform:translateX(-50%);z-index:2;display:flex;gap:8px;align-items:center;white-space:nowrap;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:6px 14px;font-size:13px;color:#e8e8f4}
+.npill b{font-family:"Inter Tight";font-size:15px}
+.nbot{position:relative;z-index:2;margin-top:auto;display:flex;flex-direction:column}
+.nrow{display:flex;align-items:flex-end;gap:8px;margin-bottom:10px}
+.nrow .rinfo{flex:1;margin-right:0}
+.rside.st{position:static;margin-right:-8px}
+.nbot .prog{height:3px;margin-bottom:12px}
 .ring i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,59,48,.5)}
 .ring span{position:relative}
 /* rivelazione dopo ogni scena */
@@ -647,16 +654,24 @@ const SC=[
  $('wait').onclick=()=>{scr.style.color='';done([['Negozio',`Resiste per ${secs()} s e non compra`],['Negozio','Carrello abbandonato: partono e-mail e pubblicità']],{spesa:5},'Si chiama prezzo dinamico: un algoritmo stima quanto sei disposto a pagare. E il timer ripartiva da solo: è un dark pattern, un trucco di design per metterti fretta.')};
 }},
 {n:'Notte',run(){
- setClock('23:40',31);wall('aurora',.55,'#0b0b16');
+ setClock('23:40',31);wall(null,0,'#000');
  let n=1,bat=31;const C=['sp19','sp18','sp20',...Array.from({length:16},(_,i)=>'sp'+String(i+1).padStart(2,'0')).filter(c=>c!=='sp05'&&c!=='sp06').sort(()=>Math.random()-.5)];
- scr.innerHTML=`<div class="clk" id="nc" style="font-size:42px;color:#cfcfe8;margin-top:-14px">23:40</div><div class="sub" id="ns" style="margin:2px 0 10px">Dovresti dormire.</div>
- <div class="nv"><video id="nvv" playsinline poster="media/ph/${C[0]}.jpg" src="media/ph/${C[0]}.mp4" aria-hidden="true"></video><button class="snd" id="snd" aria-pressed="true">Audio: sì</button><span id="nv">Video n. 1</span></div><div class="prog"><i id="pg"></i></div>
+ const U=['meme.italia','shitpost.quotidiano','brainrot.zone','video.random','lol.clips','ridere.sempre','notte.fonda'];
+ const K=()=>{const r=Math.random();return [(r*90+8).toFixed(1).replace('.',',')+'K',String(Math.round(r*3000+120)),String(Math.round(r*9000+300))]};
+ const info=k=>{const u=U[k%U.length],c=K();$('nu').textContent=u;$('nu2').textContent=u;$('nk1').textContent=c[0];$('nk2').textContent=c[1];$('nk3').textContent=c[2];$('nlk').classList.remove('on');$('nlk').setAttribute('aria-pressed','false')};
+ scr.innerHTML=`<div class="nvf"><video id="nvv" playsinline poster="media/ph/${C[0]}.jpg" src="media/ph/${C[0]}.mp4" aria-hidden="true"></video><div class="nsh"></div></div>
+ <div class="rtop" aria-hidden="true">Reels</div><button class="snd fs" id="snd" aria-pressed="true">Audio: sì</button>
+ <div class="npill"><b id="nc">23:40</b><span id="ns">Dovresti dormire.</span></div>
+ <div class="nbot"><div class="nrow"><div class="rinfo"><div class="ruser"><span class="ra"><i>★</i></span><span id="nu"></span><em>Segui</em></div><p><b id="nv">Video n. 1</b> · il prossimo è già pronto</p><div class="rmus">${ic(I.note,14)}<span id="nu2"></span> · Audio originale</div></div>
+ <div class="rside st"><button id="nlk" aria-pressed="false" aria-label="Mi piace">${ic(I.heart,28)}<span id="nk1"></span></button><span>${ic(I.com,27)}<span id="nk2"></span></span><span>${ic(I.send,26)}<span id="nk3"></span></span><span>${ic(I.dots,24)}</span><i class="disc"></i></div></div>
+ <div class="prog"><i id="pg"></i></div>
  <button class="pb" id="more" style="font-size:19px;padding:15px">Ancora uno ▶</button>
- <button class="pb small ring" id="stop" style="margin-top:8px"><i id="rg"></i><span>Tieni premuto per smettere</span></button>`;
+ <button class="pb small ring" id="stop" style="margin-top:6px;color:#ddd"><i id="rg"></i><span>Tieni premuto per smettere</span></button></div>`;
+ info(0);$('nlk').onclick=()=>{const b=$('nlk'),on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)};
  const play=()=>playa($('nvv'));
   sndBtn($('snd'),()=>[$('nvv')]);
  let pct=0;later(()=>{if(!VOFF)play()},50);
- const next=()=>{n++;pct=0;setClock(addMin(clk,12),bat=Math.max(4,bat-3));$('nc').textContent=clk;$('nv').textContent='Video n. '+n;const vv=$('nvv'),c=C[(n-1)%C.length];vv.poster='media/ph/'+c+'.jpg';vv.src='media/ph/'+c+'.mp4';play();$('ns').textContent=n>5?'Domani la sveglia suona alle 7.':'Il prossimo parte da solo.';$('live').textContent=`Ultima attività registrata: ${clk}`};
+ const next=()=>{n++;pct=0;setClock(addMin(clk,12),bat=Math.max(4,bat-3));$('nc').textContent=clk;$('nv').textContent='Video n. '+n;const vv=$('nvv'),c=C[(n-1)%C.length];vv.poster='media/ph/'+c+'.jpg';vv.src='media/ph/'+c+'.mp4';info(n-1);play();$('ns').textContent=n>5?'Domani la sveglia suona alle 7.':'Il prossimo parte da solo.';$('live').textContent=`Ultima attività registrata: ${clk}`};
  every(()=>{const vv=$('nvv');pct=vv&&vv.duration&&!vv.paused?vv.currentTime/vv.duration*100:pct+100/80;$('pg').style.width=Math.min(pct,100)+'%';if(pct>=99.5||(vv&&vv.ended))next()},100);
  $('more').onclick=()=>next();
  let hold=null,h=0;const st0=$('stop');
