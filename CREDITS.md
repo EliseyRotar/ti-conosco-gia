@@ -49,7 +49,6 @@ I filmati sono stati tagliati, ritagliati e ricompressi.
 | `sveglia.jpg` | 28902 | sveglia (un fotogramma fisso del video) |
 | `mappa.mp4` | 11 | richiesta della posizione |
 | `scarpe.mp4` | 4893 | negozio |
-| `aurora.mp4` | 4038 | notte |
 | `lago.mp4` | 1704 | fine della giornata |
 
 ### Shitpost della scena Notte (`media/ph/sp01.mp4` … `sp20.mp4`, senza `sp05`, `sp06` e `sp17`)
