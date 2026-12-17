@@ -46,9 +46,8 @@ I filmati sono stati tagliati, ritagliati e ricompressi.
 | File | ID Mixkit | Dove |
 |---|---|---|
 | `alba.mp4` | 4357 | schermata iniziale |
-| `sveglia.mp4` | 27028 | sveglia |
+| `sveglia.jpg` | 28902 | sveglia (un fotogramma fisso del video) |
 | `mappa.mp4` | 11 | richiesta della posizione |
-| `luna.mp4` | 4166 | chat |
 | `scarpe.mp4` | 4893 | negozio |
 | `aurora.mp4` | 4038 | notte |
 | `lago.mp4` | 1704 | fine della giornata |
