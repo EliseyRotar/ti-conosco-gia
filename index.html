@@ -291,7 +291,7 @@ footer{border-top:1px solid var(--line)}
     <div class="big">07:09</div><div class="day">lunedì</div>
     <div class="nt" style="animation-delay:.3s"><b>Salute</b>Hai dormito 5 h 42 min. Qualità scarsa.</div>
     <div class="nt" style="animation-delay:.9s"><b>Mappe</b>Consenti l'accesso alla posizione sempre?</div>
-    <div class="nt" style="animation-delay:1.5s"><b>5ª B ufficiale</b>Luca: non l'ho mai detto, giuro</div>
+    <div class="nt" style="animation-delay:1.5s"><b>5ª BI ufficiale</b>Malara: non l'ho mai detto, giuro</div>
     <div class="nt" style="animation-delay:2.1s"><b>Negozio</b>Solo 2 paia rimaste!</div>
    </div></div>
    <div class="tag" style="left:2%;top:190px;animation-delay:.6s">+1 dato · sonno</div>
@@ -565,15 +565,15 @@ const SC=[
 {n:'Chat',run(){
  setClock('13:10',69);wall('luna',.5,'#14161b');
  const bars=[...Array(24)].map((_,i)=>`<i style="height:${8+Math.abs(Math.sin(i*1.7))*24}px;animation-delay:${i*.04}s"></i>`).join('');
- scr.innerHTML=`<div class="chead">5ª B ufficiale</div><div style="display:flex;flex-direction:column">
- <div class="msg"><b>Marco</b>ragazzi sentite cosa ha detto Luca alla prof</div>
- <div class="msg" id="au" style="animation-delay:.4s"><b>Marco</b><div class="audio" id="wv">${bars}<span style="margin-left:8px;font-size:13px">0:12</span></div></div>
- <div class="msg" style="animation-delay:1s"><b>Luca</b>non l'ho mai detto, giuro. non è la mia voce</div>
+ scr.innerHTML=`<div class="chead">5ª BI ufficiale</div><div style="display:flex;flex-direction:column">
+ <div class="msg"><b>Verde</b>ragazzi sentite cosa ha detto Malara alla prof</div>
+ <div class="msg" id="au" style="animation-delay:.4s"><b>Verde</b><div class="audio" id="wv">${bars}<span style="margin-left:8px;font-size:13px">0:12</span></div></div>
+ <div class="msg" style="animation-delay:1s"><b>Malara</b>non l'ho mai detto, giuro. non è la mia voce</div>
  <div id="mn"></div></div>
  <div class="hint" id="ch">Tocca l'audio per ascoltarlo, tienilo premuto per le opzioni</div>`;
  const au=$('au');let ht=null,opened=false;
  const menu=()=>{if(opened)return;opened=true;au.classList.remove('hold');
-  $('mn').innerHTML=`<div class="menu"><button data-k="f">Inoltra a 2 chat</button><button data-k="a">Chiedi a Luca se è vero</button><button data-k="s">Scrivi che può essere un deepfake</button></div>`;
+  $('mn').innerHTML=`<div class="menu"><button data-k="f">Inoltra a 2 chat</button><button data-k="a">Chiedi a Malara se è vero</button><button data-k="s">Scrivi che può essere un deepfake</button></div>`;
   $('mn').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
    done({f:[['Chat','Inoltra un audio senza verificarlo'],['Chat','Reazione in meno di 5 secondi']],a:[['Chat','Verifica prima di condividere']],s:[['Chat','Interviene contro la disinformazione']]}[k],
    {f:{imp:20},a:{imp:-5},s:{priv:5}}[k],'Bastano pochi secondi di registrazione per clonare una voce. Dal 2 agosto 2026 l\'AI Act obbliga a dichiarare i deepfake, ma chi li usa per fare del male non lo farà.')})};
